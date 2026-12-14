@@ -134,7 +134,8 @@ test('Swift geometry reports the rendered capsule with portrait, landscape and s
   const directory = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'dimina-ios-geometry-')));
   context.after(() => fs.rm(directory, { recursive: true, force: true }));
   const filename = path.join(directory, 'geometry.swift');
-  await fs.writeFile(filename, `${patchIosMenuGeometry(geometrySource)}
+  await fs.writeFile(filename, `import CoreGraphics
+${patchIosMenuGeometry(geometrySource)}
 let portrait = DMPMenuButtonLayout.rect(windowWidth: 390, statusBarHeight: 47, safeAreaTop: 59)
 assert(portrait.minX == 296 && portrait.minY == 63 && portrait.maxX == 383)
 let landscape = DMPMenuButtonLayout.rect(windowWidth: 844, statusBarHeight: 0, safeAreaTop: 0, isLandscape: true)

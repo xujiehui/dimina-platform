@@ -72,8 +72,16 @@ jobs:
       - name: Check isolated Gradle contracts, not a complete native host
         if: runner.os == 'Linux'
         run: |
-          DIMINA_GRADLE_EXECUTABLE="$(command -v gradle)" pnpm --dir adapters/react-native test
-          DIMINA_GRADLE_EXECUTABLE="$(command -v gradle)" pnpm --dir adapters/wechat-navigation test
+          DIMINA_GRADLE_EXECUTABLE="$(command -v gradle)" node --test --test-concurrency=1 adapters/react-native/tests/*.test.cjs
+          DIMINA_GRADLE_EXECUTABLE="$(command -v gradle)" node --test --test-concurrency=1 adapters/wechat-navigation/tests/*.test.cjs
+      - name: Upload Gradle diagnostics on failure
+        if: failure() && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: adapter-gradle-diagnostics
+          path: ~/.gradle/daemon/8.14.3/daemon-*.out.log
+          if-no-files-found: warn
+          retention-days: 7
       - name: Check executable Swift navigation geometry
         if: runner.os == 'macOS'
         run: DIMINA_SWIFT_EXECUTABLE="$(command -v swift)" pnpm --dir adapters/wechat-navigation test
