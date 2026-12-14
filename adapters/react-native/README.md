@@ -2,7 +2,7 @@
 
 用于接入官方 `didi/dimina` Android/iOS 小程序容器的独立 **Legacy Bridge + TurboModule** 插件。采用原生全屏 Activity / UINavigationController，不是 WebView 替代实现，也不是 Fabric 内嵌视图。两种架构复用相同容器逻辑和 8 项 JS API。
 
-本目录拥有独立的 pnpm 工作区和锁文件，不改变桌面 IDE 的依赖、构建链或已有容器源码逻辑。新增代码采用 [MIT 许可证](LICENSE)，保留 `private: true` 以防止意外发布，当前未进行 npm 公开发布。第三方 SDK 与运行资源仍遵循各自许可证及发行审核要求。
+本目录拥有独立的 pnpm 工作区和锁文件，不改变桌面 IDE 的依赖、构建链或已有容器源码逻辑。新增代码采用 [MIT 许可证](LICENSE)，已开放 npm 发布配置，默认标签为 `next`；配置不代表已经发布。统一预演与发布步骤见 [npm 发布说明](../../docs/npm-publishing.md)。第三方 SDK 与运行资源仍遵循各自许可证及发行审核要求。
 
 **Expo 项目**：Expo Config Plugin 已拆为独立的 `expo-dimina-plugin` 包，分别维护版本、依赖、测试和打包入口；本包不再携带 `app.plugin.js` 或 Expo 依赖。Expo 宿主需要同时安装两个包，并将 `expo-dimina-plugin` 配置到 `plugins`；业务 API 仍从本包导入。详见 [Expo 包文档](../expo/README.md)，不要再把本包名称写入 Expo 的 `plugins`。仍需自定义原生构建，不支持 Expo Go。
 

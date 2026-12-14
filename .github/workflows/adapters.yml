@@ -1,0 +1,101 @@
+name: Build npm adapters
+
+on:
+  push:
+    paths:
+      - "adapters/**"
+      - "scripts/publish-npm.mjs"
+      - "tests/publish-npm.test.mjs"
+      - "package.json"
+      - ".github/workflows/adapters.yml"
+  pull_request:
+    paths:
+      - "adapters/**"
+      - "scripts/publish-npm.mjs"
+      - "tests/publish-npm.test.mjs"
+      - "package.json"
+      - ".github/workflows/adapters.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-adapters-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        id: pnpm
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: pnpm
+          cache-dependency-path: |
+            adapters/react-native/pnpm-lock.yaml
+            adapters/expo/pnpm-lock.yaml
+            adapters/wechat-navigation/pnpm-lock.yaml
+      - uses: actions/setup-java@v4
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        if: runner.os == 'Linux'
+        with:
+          gradle-version: "8.14.3"
+      - name: Install independent workspaces and build the RN entry first
+        run: |
+          pnpm --dir adapters/react-native install --frozen-lockfile
+          pnpm --dir adapters/react-native build
+          pnpm --dir adapters/expo install --frozen-lockfile
+          pnpm --dir adapters/wechat-navigation install --frozen-lockfile
+      - name: Test release script safety
+        run: node --test tests/publish-npm.test.mjs
+      - name: Check isolated Gradle contracts, not a complete native host
+        if: runner.os == 'Linux'
+        run: |
+          DIMINA_GRADLE_EXECUTABLE="$(command -v gradle)" pnpm --dir adapters/react-native test
+          DIMINA_GRADLE_EXECUTABLE="$(command -v gradle)" pnpm --dir adapters/wechat-navigation test
+      - name: Check executable Swift navigation geometry
+        if: runner.os == 'macOS'
+        run: DIMINA_SWIFT_EXECUTABLE="$(command -v swift)" pnpm --dir adapters/wechat-navigation test
+      - name: Test, generate contracts, pack and dry-run all public packages
+        # Deliberately no --publish, registry token or package write permission.
+        run: pnpm publish:npm --dry-run
+      - name: Verify detached consumers use the packed archives
+        env:
+          PNPM_ENTRY: ${{ steps.pnpm.outputs.dest }}/node_modules/pnpm/bin/pnpm.cjs
+        run: |
+          node "$PNPM_ENTRY" --version
+          node adapters/expo/scripts/verify-packages.cjs \
+            out/npm/release-*/react-native-dimina-*.tgz \
+            out/npm/release-*/expo-dimina-plugin-*.tgz "$PNPM_ENTRY"
+          node adapters/wechat-navigation/scripts/verify-packages.cjs \
+            out/npm/release-*/dimina-wechat-navigation-*.tgz \
+            out/npm/release-*/react-native-dimina-*.tgz \
+            out/npm/release-*/expo-dimina-plugin-*.tgz "$PNPM_ENTRY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-adapters-${{ runner.os }}-${{ runner.arch }}
+          path: out/npm/release-*/*.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

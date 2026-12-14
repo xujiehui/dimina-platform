@@ -2,7 +2,11 @@
   "name": "react-native-dimina",
   "version": "0.1.0",
   "description": "Legacy Bridge and TurboModule adapter for the official Dimina Android and iOS containers",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
+  },
   "license": "MIT",
   "author": "Endless",
   "repository": {

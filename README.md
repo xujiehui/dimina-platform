@@ -6,12 +6,12 @@
 
 **交付边界**：最终交付预装 Dimina 扩展及独立工具资源的 Code - OSS 客户端，不以“用户另装 VS Code 再装插件”替代独立产品。扩展开发窗口只是联调方式；旧样机不再扩展产品功能，也不是备用路线。通用 IDE 能力复用 Code - OSS，不另造工作台；遇到兼容或发行阻塞先报告，不擅自更换技术路线。具体约束见 [ADR 0002](docs/adr/0002-code-oss-extension.md)。
 
-本仓库新增代码采用 [MIT 许可证](LICENSE)，官方 Dimina 示例模板保留上游 Apache-2.0 许可证，各包保留 `private: true` 以防止意外发布。第三方组件仍遵循各自许可证，现有二进制产物仍为内部验证构建，详见[第三方组件与分发说明](THIRD_PARTY_NOTICES.md)。
+本仓库新增代码采用 [MIT 许可证](LICENSE)，官方 Dimina 示例模板保留上游 Apache-2.0 许可证。三个对外适配包已开放 npm 发布配置，根工程、内部包与 App 仍保留 `private: true`。第三方组件仍遵循各自许可证，现有二进制产物仍为内部验证构建，详见[第三方组件与分发说明](THIRD_PARTY_NOTICES.md)。
 
 ## 开源仓库与快速开始
 
 - 源码：[xujiehui/dimina-platform](https://github.com/xujiehui/dimina-platform)。本项目是基于 [didi/dimina](https://github.com/didi/dimina) 的独立集成工程，不是上游官方发行版。
-- 当前为 `0.1.0` 开发阶段源码。开源不等于 npm 已发布、二进制已发行或生产兼容性已验收；包的 `private: true` 保护继续保留。
+- 当前为 `0.1.0` 开发阶段源码。开源及发布配置不等于 npm 已发布、二进制已发行或生产兼容性已验收。适配包发布使用 `pnpm publish:npm`，默认仅预演；上传需显式 `--publish`，见 [npm 发布说明](docs/npm-publishing.md)。
 - 使用 **Node.js 22.23.5 / pnpm 10.34.9**。首次安装依赖需要联网；IDE 底座构建另有固定工具链要求，见下文。
 
 ```sh
@@ -40,6 +40,8 @@ pnpm cli build ../my-miniapp
 
 ## 文档入口
 
+- [GitHub Actions 构建、手动任务与产物下载](docs/github-actions.md)
+- [npm 适配包预演与发布](docs/npm-publishing.md)
 - [目录与职责划分](docs/architecture/directory-plan.md)
 - [实施顺序、任务映射与阶段门禁](docs/roadmap/implementation-plan.md)
 - [ADR：产品 Monorepo 与上游引擎分离](docs/adr/0001-product-monorepo.md)

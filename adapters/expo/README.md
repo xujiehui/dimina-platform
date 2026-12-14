@@ -15,7 +15,7 @@
 
 ## 2. 分别打包与安装
 
-当前两个包的新增代码采用 MIT 许可证（[Expo 包](LICENSE)、[RN 包](../react-native/LICENSE)），保留 `private: true` 以防止意外发布，没有执行 npm 发布。第三方 SDK 与运行资源仍遵循各自许可证及发行审核要求。开发、测试和打包使用 Node 22.23.5 / pnpm 10.34.9。
+当前两个包的新增代码采用 MIT 许可证（[Expo 包](LICENSE)、[RN 包](../react-native/LICENSE)），已开放 npm 发布配置，默认标签为 `next`；配置不代表已经发布。第三方 SDK 与运行资源仍遵循各自许可证及发行审核要求。开发、测试和打包使用 Node 22.23.5 / pnpm 10.34.9。
 
 在 `adapters/react-native` 中：
 
@@ -44,7 +44,7 @@ pnpm add /absolute/path/to/react-native-dimina-0.1.0.tgz /absolute/path/to/expo-
 npx expo install expo-dev-client
 ```
 
-未来正式发布时分别检查各自 tarball、许可、包名和版本；经所有者确认发布策略后再调整 `private` 并发布。发布 RN 的不兼容集成资源变更时，需要单独更新 Expo 的 peer 范围与测试，但不要求两个包使用同一个版本号。不运行自动发布或隐式上传。
+统一预演与发布使用仓库根目录的 `pnpm publish:npm`，默认不上传，真实发布必须显式添加 `--publish`；详见 [npm 发布说明](../../docs/npm-publishing.md)。发布 RN 的不兼容集成资源变更时，需要单独更新 Expo 的 peer 范围与测试，但不要求两个包使用同一个版本号。正式发布前仍须检查各自 tarball、许可、包名和版本。
 
 ## 3. Expo 配置
 

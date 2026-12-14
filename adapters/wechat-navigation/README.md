@@ -16,7 +16,7 @@
 
 ## 2. 安装与默认行为
 
-本包为独立 pnpm 工作区，保留 `private: true`，当前仅本地打包，没有执行 npm 发布。开发环境使用 Node 22.23.5 / pnpm 10.34.9；准备工具要求 Node 18+、Git 与 tar。
+本包为独立 pnpm 工作区，已开放 npm 发布配置，默认标签为 `next`；配置不代表已经发布。统一预演与发布步骤见 [npm 发布说明](../../docs/npm-publishing.md)。开发环境使用 Node 22.23.5 / pnpm 10.34.9；准备工具要求 Node 18+、Git 与 tar。
 
 普通 RN 安装 `react-native-dimina` 和本包。Expo 安装三份包：
 

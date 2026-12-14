@@ -6,14 +6,34 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: code-oss-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  linux-product:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
+  product:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-x64
+          - os: macos-15-intel
+            target: darwin-x64
+          - os: macos-15
+            target: darwin-arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
           version: 10.34.9
@@ -21,14 +41,29 @@ jobs:
         with:
           node-version: 22.23.5
           cache: pnpm
-      - name: Install native build prerequisites
+      - name: Verify the runner matches the native build target
+        env:
+          EXPECTED_TARGET: ${{ matrix.target }}
+        run: node -e 'if (`${process.platform}-${process.arch}` !== process.env.EXPECTED_TARGET) throw new Error("Runner architecture does not match the build target");'
+      - name: Install Linux native build prerequisites
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential pkg-config python3 libkrb5-dev libsecret-1-dev libx11-dev libxkbfile-dev libxkbcommon-dev libasound2-dev libgbm-dev libgtk-3-dev libnss3 xvfb
+          sudo apt-get install -y build-essential pkg-config python3 git-lfs gh libkrb5-dev libsecret-1-dev libx11-dev libxkbfile-dev libxkbcommon-dev libasound2-dev libgbm-dev libgtk-3-dev libnss3 xvfb xauth
+      - name: Check macOS native build prerequisites
+        if: runner.os == 'macOS'
+        run: |
+          xcodebuild -version
+          python3 --version
+          pkg-config --version
+          git lfs version
+          gh --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
       - name: Prepare fixed upstream source
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: pnpm code-oss:prepare
       - name: Assemble independent Dimina extension and compiler payload
         run: pnpm code-oss:assemble
@@ -47,11 +82,27 @@ jobs:
       - name: Verify the standalone product identity and built-in extension
         run: node scripts/code-oss.mjs verify
       - name: Execute the built product CLI, not installed VS Code
+        if: runner.os == 'Linux'
         run: xvfb-run -a out/code-oss/linux-x64/bin/dimina-studio --version
+      - name: Execute the built macOS product CLI
+        if: runner.os == 'macOS'
+        env:
+          BUILD_TARGET: ${{ matrix.target }}
+        run: '"out/code-oss/$BUILD_TARGET/Dimina Studio.app/Contents/Resources/app/bin/code" --version'
       - name: Archive the unsigned product preserving executable permissions
-        run: tar -C out/code-oss -czf "$RUNNER_TEMP/dimina-studio-linux-x64.tar.gz" linux-x64
+        env:
+          BUILD_TARGET: ${{ matrix.target }}
+        run: |
+          archive_name="dimina-studio-$BUILD_TARGET.tar.gz"
+          tar -C out/code-oss -czf "$RUNNER_TEMP/$archive_name" "$BUILD_TARGET"
+          cd "$RUNNER_TEMP"
+          shasum -a 256 "$archive_name" > "$archive_name.sha256"
       - uses: actions/upload-artifact@v4
         with:
-          name: unsigned-dimina-studio-linux-x64
-          path: ${{ runner.temp }}/dimina-studio-linux-x64.tar.gz
+          name: unsigned-dimina-studio-${{ matrix.target }}
+          path: |
+            ${{ runner.temp }}/dimina-studio-${{ matrix.target }}.tar.gz
+            ${{ runner.temp }}/dimina-studio-${{ matrix.target }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 7

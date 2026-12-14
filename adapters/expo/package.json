@@ -2,7 +2,11 @@
   "name": "expo-dimina-plugin",
   "version": "0.1.0",
   "description": "Expo Config Plugin for the separately installed Dimina React Native adapter",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
+  },
   "license": "MIT",
   "author": "Endless",
   "repository": {

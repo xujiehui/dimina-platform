@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import typescript from "typescript";
 import {
-  applyProductOverrides, getBaseBuildCommands, getBuildPrerequisiteProblems, getPackagedPaths, getSourceDirectory,
+  applyProductOverrides, createSourceVerificationRequest, getBaseBuildCommands, getBuildPrerequisiteProblems, getPackagedPaths, getSourceDirectory,
   isolateVscodeApiTypes, preventUpstreamGitConfigurationWrites, readCodeOssConfiguration, verifyPackagedProduct,
 } from "../scripts/code-oss.mjs";
 import { packageDesktopDebugBridge, verifyDesktopDebugBridge } from "../scripts/package-desktop-debug.mjs";
@@ -37,6 +37,20 @@ test("npm baseline uses ci and a separate immutable source cache", async () => {
   assert.equal(getBaseBuildCommands({ ...lock, minify: true }, "darwin-x64")[1].at(-1), "vscode-darwin-x64-min");
   assert.notEqual(getSourceDirectory(lock), getSourceDirectory({ ...lock, commit: "f".repeat(40) }));
   assert.throws(() => getBaseBuildCommands({ ...lock, packageManager: "pnpm@12.16.0" }, "darwin-x64"), /pinned npm 10/);
+});
+
+test("source verification uses the Actions token without leaking it into command arguments", () => {
+  const lock = { version: "1.106.3" };
+  const environment = { GH_TOKEN: "fixture-primary-token", GITHUB_TOKEN: "fixture-fallback-token", PATH: "fixture-path" };
+  const request = createSourceVerificationRequest(lock, environment);
+  assert.deepEqual(request.commandArguments, ["api", "repos/microsoft/vscode/git/ref/tags/1.106.3", "--jq", ".object.sha"]);
+  assert.equal(request.environment.GH_TOKEN, "fixture-primary-token");
+  assert.equal(request.environment.PATH, environment.PATH);
+  assert.equal(createSourceVerificationRequest(lock, { GITHUB_TOKEN: "fixture-fallback-token" }).environment.GH_TOKEN, "fixture-fallback-token");
+  assert.equal(environment.GH_TOKEN, "fixture-primary-token");
+  const anonymousRequest = createSourceVerificationRequest(lock, {});
+  assert.ok(anonymousRequest.commandArguments.includes("Authorization: none"));
+  assert.equal(anonymousRequest.environment.GH_TOKEN, "public-source-read");
 });
 
 test("the build-only patch removes Git settings writes but retains install operations", () => {

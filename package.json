@@ -15,6 +15,7 @@
     "test": "tsx --test tests/*.test.ts && node --test tests/*.test.mjs",
     "test:templates": "tsx tests/project-templates-smoke.ts",
     "examples:prepare": "tsx scripts/prepare-expo-examples.ts",
+    "publish:npm": "node scripts/publish-npm.mjs",
     "test:tool-service": "node tests/tool-service-smoke.mjs",
     "test:mobile-package": "node tests/mobile-package-smoke.mjs",
     "test:device-preview": "node tests/device-preview-smoke.mjs",

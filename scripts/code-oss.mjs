@@ -43,6 +43,17 @@ export function getBaseBuildCommands(lock, target) {
   ];
 }
 
+export function createSourceVerificationRequest(lock, environment = process.env) {
+  const token = environment.GH_TOKEN || environment.GITHUB_TOKEN;
+  return {
+    commandArguments: [
+      "api", ...(token ? [] : ["--header", "Authorization: none"]),
+      `repos/microsoft/vscode/git/ref/tags/${lock.version}`, "--jq", ".object.sha",
+    ],
+    environment: { ...environment, GH_TOKEN: token || "public-source-read" },
+  };
+}
+
 export function preventUpstreamGitConfigurationWrites(source) {
   const statements = [
     "cp.execSync('git config pull.rebase merges');",
@@ -196,10 +207,9 @@ async function prepareSource(lock, productOverrides) {
     if (error.code !== "ENOENT") throw error;
     const temporarySource = join(cacheDirectory, `source-${randomUUID()}.staging`);
     const githubExecutable = process.env.DIMINA_GH || "gh";
-    const remoteCommit = await runCommand(githubExecutable, [
-      "api", "--header", "Authorization: none", `repos/microsoft/vscode/git/ref/tags/${lock.version}`, "--jq", ".object.sha",
-    ], {
-      env: { ...process.env, GH_TOKEN: "public-source-read" }, capture: true,
+    const verificationRequest = createSourceVerificationRequest(lock);
+    const remoteCommit = await runCommand(githubExecutable, verificationRequest.commandArguments, {
+      env: verificationRequest.environment, capture: true,
     });
     if (remoteCommit !== lock.commit) throw new Error(`Remote tag no longer matches the reviewed commit: ${remoteCommit}`);
     // Git handles the public source transfer; gh verifies the repository's pinned release ref first.

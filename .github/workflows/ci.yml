@@ -3,9 +3,14 @@ name: Minimum workspace checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: workspace-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   checks:
@@ -14,6 +19,7 @@ jobs:
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -29,9 +35,19 @@ jobs:
       - run: pnpm cli doctor
       - run: pnpm cli build templates/miniprogram/base
       - run: pnpm prepare:toolchain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-build-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            apps/cli/dist/
+            apps/tool-service/dist/
+            apps/vscode-extension/dist/
+          if-no-files-found: error
+          retention-days: 7
 
   package-smoke:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -47,4 +63,5 @@ jobs:
         with:
           name: unsigned-macos-poc
           path: apps/studio/out/
+          if-no-files-found: error
           retention-days: 7

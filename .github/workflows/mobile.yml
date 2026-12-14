@@ -1,0 +1,198 @@
+name: Mobile app builds
+
+on:
+  push:
+    paths:
+      - apps/preview-companion/**
+      - apps/expo-examples/**
+      - adapters/**
+      - packages/**
+      - templates/miniprogram/**
+      - scripts/prepare-expo-examples.ts
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .github/workflows/mobile.yml
+  pull_request:
+    paths:
+      - apps/preview-companion/**
+      - apps/expo-examples/**
+      - adapters/**
+      - packages/**
+      - templates/miniprogram/**
+      - scripts/prepare-expo-examples.ts
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .github/workflows/mobile.yml
+  workflow_dispatch:
+    inputs:
+      build_android_apks:
+        description: Build internal debug-signed Android API 34 ARM64 APKs
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CI: "1"
+  EXPO_NO_TELEMETRY: "1"
+  ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+jobs:
+  # JS bundles contain Android/iOS JavaScript and assets, not installable native apps.
+  bundles:
+    name: JS bundles (${{ matrix.app }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [preview-companion, expo-examples]
+    env:
+      DIMINA_PREVIEW_TARGET: all
+      DIMINA_EXAMPLES_TARGET: all
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            adapters/react-native/pnpm-lock.yaml
+            apps/preview-companion/pnpm-lock.yaml
+            apps/expo-examples/pnpm-lock.yaml
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install React Native adapter dependencies
+        run: pnpm --dir adapters/react-native install --frozen-lockfile
+      - name: Build React Native adapter JavaScript
+        run: pnpm --dir adapters/react-native build
+      - name: Install app dependencies
+        run: pnpm --dir apps/${{ matrix.app }} install --frozen-lockfile
+      - name: Prepare bundled mini program examples
+        if: matrix.app == 'expo-examples'
+        run: pnpm examples:prepare
+      - name: Typecheck app
+        run: pnpm --dir apps/${{ matrix.app }} typecheck
+      - name: Export Android and iOS JavaScript bundles
+        run: pnpm --dir apps/${{ matrix.app }} export:bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: js-bundle-${{ matrix.app }}
+          path: apps/${{ matrix.app }}/dist/
+          retention-days: 7
+          if-no-files-found: error
+
+  # APKs use the internal Expo template debug key, not a production signing identity.
+  # Build/resource/signature checks do not establish successful execution on a real device.
+  android-apk:
+    name: Internal Android APK (${{ matrix.app }})
+    if: github.event_name == 'workflow_dispatch' && inputs.build_android_apks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        app: [preview-companion, expo-examples]
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: "2"
+      DIMINA_PREVIEW_TARGET: android
+      DIMINA_EXAMPLES_TARGET: android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out pinned Dimina native source
+        uses: actions/checkout@v4
+        with:
+          repository: didi/dimina
+          ref: 387e09833214ab9a8efefcb623cdf213b26400c3
+          path: .cache/dimina-upstream
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            adapters/react-native/pnpm-lock.yaml
+            apps/preview-companion/pnpm-lock.yaml
+            apps/expo-examples/pnpm-lock.yaml
+      - name: Verify pinned upstream metadata and checkout
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const expectedRepository = "https://github.com/didi/dimina";
+          const expectedCommit = "387e09833214ab9a8efefcb623cdf213b26400c3";
+          const upstreamMetadata = JSON.parse(readFileSync("adapters/react-native/upstream.json", "utf8"));
+          const checkoutCommit = execFileSync("git", ["-C", ".cache/dimina-upstream", "rev-parse", "HEAD"], {
+            encoding: "utf8",
+          }).trim();
+
+          assert.equal(upstreamMetadata.repository, expectedRepository, "Upstream repository changed; review the workflow pin.");
+          assert.equal(upstreamMetadata.commit, expectedCommit, "Upstream commit changed; review the workflow pin.");
+          assert.equal(checkoutCommit, expectedCommit, "Upstream checkout does not match the pinned commit.");
+          console.log(`Verified ${expectedRepository} at ${checkoutCommit}`);
+          NODE
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install required Android SDK components
+        run: |
+          sdkmanager \
+            "platforms;android-34" \
+            "build-tools;34.0.0" \
+            "ndk;26.1.10909125" \
+            "ndk;27.0.12077973" \
+            "cmake;3.22.1" \
+            "platform-tools"
+      # Cache Gradle state only; build:android:api34 uses the generated Gradle wrapper.
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install React Native adapter dependencies
+        run: pnpm --dir adapters/react-native install --frozen-lockfile
+      - name: Build React Native adapter JavaScript
+        run: pnpm --dir adapters/react-native build
+      - name: Install app dependencies
+        run: pnpm --dir apps/${{ matrix.app }} install --frozen-lockfile
+      - name: Show available build resources
+        run: |
+          df -h
+          free -h
+      - name: Build and verify internal API 34 ARM64 APK
+        run: pnpm --dir apps/${{ matrix.app }} build:android:api34
+      - uses: actions/upload-artifact@v4
+        with:
+          name: internal-${{ matrix.app }}-api34-arm64
+          path: |
+            out/mobile/*.apk
+            out/mobile/*.apk.json
+          retention-days: 7
+          if-no-files-found: error

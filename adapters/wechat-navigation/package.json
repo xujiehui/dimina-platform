@@ -2,7 +2,11 @@
   "name": "dimina-wechat-navigation",
   "version": "0.1.0",
   "description": "Opt-in Android and iOS WeChat-style navigation for Dimina hosts without modifying the RN or Expo adapters",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
