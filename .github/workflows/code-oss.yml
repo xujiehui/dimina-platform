@@ -78,6 +78,9 @@ jobs:
       - name: Check base build host
         run: node scripts/code-oss.mjs doctor
       - name: Build Code OSS and preinstall the Dimina payload
+        env:
+          # The pinned ripgrep postinstall downloads public GitHub release assets.
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/code-oss.mjs build
       - name: Verify the standalone product identity and built-in extension
         run: node scripts/code-oss.mjs verify

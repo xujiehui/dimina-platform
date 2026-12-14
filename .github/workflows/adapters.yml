@@ -88,6 +88,38 @@ jobs:
       - name: Test, generate contracts, pack and dry-run all public packages
         # Deliberately no --publish, registry token or package write permission.
         run: pnpm publish:npm --dry-run
+      - name: Prime registry metadata for offline consumer resolution
+        env:
+          PNPM_ENTRY: ${{ steps.pnpm.outputs.dest }}/node_modules/pnpm/bin/pnpm.cjs
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+          import { tmpdir } from "node:os";
+          import { join } from "node:path";
+
+          const expoPackage = JSON.parse(await readFile("adapters/expo/package.json", "utf8"));
+          const navigationPackage = JSON.parse(await readFile("adapters/wechat-navigation/package.json", "utf8"));
+          const cacheDirectory = await mkdtemp(join(tmpdir(), "dimina-consumer-metadata-"));
+          try {
+            for (const [fixtureName, pluginRange] of [
+              ["expo", expoPackage.devDependencies["@expo/config-plugins"]],
+              ["navigation", navigationPackage.devDependencies["@expo/config-plugins"]],
+            ]) {
+              const fixtureDirectory = join(cacheDirectory, fixtureName);
+              await mkdir(fixtureDirectory);
+              await writeFile(join(fixtureDirectory, "pnpm-workspace.yaml"), "packages:\n  - .\nautoInstallPeers: false\n");
+              await writeFile(join(fixtureDirectory, "package.json"), JSON.stringify({ private: true, dependencies: {
+                "@expo/config-plugins": pluginRange, semver: expoPackage.dependencies.semver,
+              } }));
+              execFileSync(process.execPath, [process.env.PNPM_ENTRY, "install", "--ignore-scripts", "--reporter=append-only"], {
+                cwd: fixtureDirectory, stdio: "inherit", timeout: 180_000,
+              });
+            }
+          } finally {
+            await rm(cacheDirectory, { recursive: true, force: true });
+          }
+          NODE
       - name: Verify detached consumers use the packed archives
         env:
           PNPM_ENTRY: ${{ steps.pnpm.outputs.dest }}/node_modules/pnpm/bin/pnpm.cjs

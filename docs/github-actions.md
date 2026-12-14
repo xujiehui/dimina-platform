@@ -21,6 +21,7 @@
 - Ubuntu 24.04 和 macOS 15 两种环境，独立冻结安装 RN / Expo / 导航增强包。先构建 RN 的 `lib`，再安装依赖它的本地包。
 - 检查发布脚本防误上传行为，运行三个包的测试、RN 三版 Codegen、`npm pack` 和 `npm publish --dry-run`。
 - Linux 使用 JDK 17 / Gradle 8.14.3 跑隔离 Gradle 合约；macOS 执行 Swift 导航几何检查。它们不等于 SDK 或完整原生宿主构建。
+- 冻结安装不保证缓存 registry 解析元数据；工作流先在临时目录联网预热消费者依赖，再保留原有 `--offline` 归档安装检查。临时安装禁用生命周期脚本，不修改仓库锁文件。
 - 将实际 `.tgz` 安装到仓库外的临时消费者中验证入口与依赖边界，上传 `npm-adapters-<OS>-<ARCH>`。归档来自这次构建，不上传依赖目录或缓存。
 
 工作流中没有 `--publish`，不会上传 registry。真实发布仍按 [npm 发布说明](npm-publishing.md) 显式执行；不要把 PR 构建改成使用 npm 密钥的自动发布。
@@ -64,7 +65,7 @@ APK 沿用 Expo 模板的内部调试签名，不是生产签名，也不要求�
 
 每个平台核对实际进程架构，构建后检查产品身份、预装扩展和产品自身 CLI。上传 `unsigned-dimina-studio-<target>`，包含整目录 `.tar.gz` 和 `.sha256`；先打 tar 再上传，以保留 `.app`、符号链接、执行权限与隐藏依赖。
 
-源码 tag 校验只在对应步骤使用 GitHub 自动提供的只读 token，以降低共享出口匿名 API 限流风险；不需要 PAT，不将 token 写入命令参数、源码或归档。本地无 token 时仍可走公开源码的匿名验证。
+源码 tag 校验及固定上游原生依赖安装分别在对应步骤使用 GitHub 自动提供的只读 token，以降低共享出口匿名 API 限流风险；后者用于 ripgrep 等公开 release 资产。不需要 PAT，不将 token 写入命令参数、源码或归档。本地无 token 时仍可走公开源码的匿名验证。
 
 首次完整构建仍保留至少 **16 GiB 可用磁盘**门禁，随包 Node 必须携带完整 LICENSE；macOS ARM 等标准 runner 的内存和冷构建空间仍需首轮实测。资源不足应使用足够容量的 runner 后重试，不降低资源或完整性检查。归档未签名、未公证，不是已完成安全、许可与平台验收的正式安装包。
 
