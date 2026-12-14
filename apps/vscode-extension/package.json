@@ -2,7 +2,7 @@
   "name": "dimina-tools",
   "publisher": "dimina-local",
   "displayName": "Dimina Tools",
-  "description": "Dimina project and build commands backed by an isolated compiler service.",
+  "description": "基于 VS Code API 的 Dimina 业务扩展，提供工程管理、编译诊断、实时预览与运行时调试",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -17,11 +17,11 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": false,
-      "description": "Dimina creates projects and launches a compiler process only in trusted workspaces."
+      "description": "工程创建与编译进程仅在受信任的工作区中启用，不在未信任的工作区执行本地工具。"
     },
     "virtualWorkspaces": {
       "supported": false,
-      "description": "The local compiler requires filesystem-backed projects."
+      "description": "编译服务需要可直接访问的文件系统目录，不支持虚拟工作区。"
     }
   },
   "contributes": {
@@ -73,14 +73,14 @@
           "default": "",
           "scope": "machine",
           "restricted": true,
-          "description": "Absolute Node >=22.22.3 executable path for an explicit machine override. Empty uses the bundled, platform-specific Node 22.23.5 (or the selected toolchain's Node), never the extension host runtime."
+          "description": "本机 Node 可执行文件的绝对路径，版本须不低于 22.22.3。留空使用随包的平台专用 Node 22.23.5 或所选工具链的 Node，不使用扩展宿主运行时。"
         },
         "dimina.toolchainDirectory": {
           "type": "string",
           "default": "",
           "scope": "machine",
           "restricted": true,
-          "description": "Absolute deployed toolchain directory containing Node and compiler/package.json with production @dimina/compiler dependencies. Empty uses the self-contained built-in extension runtime. The source workspace toolchain is used only during source extension development; no project dependencies or install scripts are executed on import."
+          "description": "本机已部署工具链的绝对路径，须包含 Node 和声明 @dimina/compiler 生产依赖的 compiler/package.json。留空使用内置扩展的自包含运行资源；源码工具链仅用于扩展开发。导入时不执行工程依赖代码或安装脚本。"
         }
       }
     }

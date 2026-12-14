@@ -1,6 +1,7 @@
 {
   "name": "@dimina-studio/tool-service",
   "version": "0.1.0",
+  "description": "为 Dimina 开发工具提供工程管理、编译调度、移动包导出及预览会话管理的独立 Node 服务",
   "private": true,
   "license": "MIT",
   "author": "Endless",

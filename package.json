@@ -1,7 +1,7 @@
 {
   "name": "dimina-platform",
   "version": "0.1.0",
-  "description": "An integrated platform for Dimina mini app development, preview, packaging, and runtime integration",
+  "description": "面向 Dimina 小程序开发与原生宿主集成的一体化工具平台，涵盖编辑、编译、预览、调试和移动包交付",
   "author": "Endless",
   "repository": {
     "type": "git",

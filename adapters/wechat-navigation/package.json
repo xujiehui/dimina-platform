@@ -1,7 +1,7 @@
 {
   "name": "dimina-wechat-navigation",
-  "version": "0.1.0",
-  "description": "Opt-in Android and iOS WeChat-style navigation for Dimina hosts without modifying the RN or Expo adapters",
+  "version": "0.1.1",
+  "description": "为 Dimina Android/iOS 宿主提供可选的微信风格导航栏，通过隔离源码定制样式并复用基础 RN/Expo 接入",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/",

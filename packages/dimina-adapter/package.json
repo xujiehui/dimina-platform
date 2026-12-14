@@ -2,6 +2,7 @@
   "name": "@dimina-studio/dimina-adapter",
   "private": true,
   "version": "0.1.0",
+  "description": "封装 Dimina 官方编译器调用的工具链适配层，统一编译诊断、日志输出与子进程取消管理",
   "license": "MIT",
   "author": "Endless",
   "type": "module",

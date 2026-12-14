@@ -2,6 +2,7 @@
   "name": "@dimina-studio/tool-core",
   "private": true,
   "version": "0.1.0",
+  "description": "支撑 Dimina 桌面与命令行工具的共享内核，提供工程访问、模板创建、构建管理与移动包导出",
   "license": "MIT",
   "author": "Endless",
   "type": "module",

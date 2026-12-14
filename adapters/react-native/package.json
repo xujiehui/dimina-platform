@@ -1,7 +1,7 @@
 {
   "name": "react-native-dimina",
-  "version": "0.1.0",
-  "description": "Legacy Bridge and TurboModule adapter for the official Dimina Android and iOS containers",
+  "version": "0.1.1",
+  "description": "为 React Native 应用接入 Dimina Android/iOS 小程序容器，支持 Legacy Bridge、TurboModule 和统一的小程序管理接口",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/",

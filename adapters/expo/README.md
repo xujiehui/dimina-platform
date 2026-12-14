@@ -1,54 +1,54 @@
 # expo-dimina-plugin
 
-`expo-dimina-plugin` 是独立的 Expo Config Plugin 包，拥有自己的版本、依赖、锁文件、测试和打包入口。它不携带 React Native 运行时、原生桥接或第二份 SDK 实现。
+为 Expo 宿主配置 Dimina 原生工程，配合 [`react-native-dimina`](https://github.com/xujiehui/dimina-platform/tree/main/adapters/react-native#readme) 使用。插件负责 prebuild 接线，不提供第二份 RN runtime、桥接或 SDK 实现。
 
-## 1. 两个包的边界
+[原生接入手册](https://github.com/xujiehui/dimina-platform/blob/main/docs/native-integration.md) | [可选导航增强](https://github.com/xujiehui/dimina-platform/tree/main/adapters/wechat-navigation#readme) | [问题反馈](https://github.com/xujiehui/dimina-platform/issues)
 
-- **`react-native-dimina` 0.1.0**：提供 JS API、Android/iOS 桥接、原生自动链接配置和 SDK 接入资源。普通 RN 项目只需这个包，不依赖 Expo。
-- **`expo-dimina-plugin` 0.1.0**：只负责 Expo prebuild 的双端工程配置。当前以 `>=0.1.0 <0.2.0` 的 peerDependency 使用 RN 包，不私带另一份桥接。
+> 当前为 **0.1.x 开发版本**。必须使用自定义原生构建，**不支持 Expo Go**。prebuild 或 JS 导出成功不代表 SDK 已完成编译、链接或真机验收。
 
-两个包可以分别打包、分别升级版本。Expo 项目同时安装两者；Config Plugin 名称使用 **Expo 包**，业务代码仍从 **RN 包**导入。不在运行时访问 `../react-native` 等源码相邻目录，不复制 Swift 适配器到 Expo 发布包：prebuild 从宿主实际安装的 RN 包读取 `upstream.json` 和 `ios/host/DiminaHostAdapter.swift`，并检查版本范围。
+## 功能与包职责
 
-缺失 RN 包、版本不匹配或发布资源不完整时明确报错，不回退到开发仓库。Expo 包不导入 RN 的 JS runtime，因此配置阶段不需要启动 Hermes 或加载 `react-native`。
+- Android：配置固定 SDK 依赖、仓库、最低平台要求、ARM64 及 JSON/ZIP 资源规则，保留宿主更高要求。
+- iOS：准备本地 SDK 运行资源、链接 SPM product、生成 Swift 宿主适配器，并在 AppDelegate 中注册。
+- 从宿主已安装的 RN 包读取来源清单和资源，检查版本，不回退到开发仓库相邻目录。
+- 普通 RN 不需要本包。业务 API 始终从 `react-native-dimina` 导入，不从 Config Plugin 导入。
 
-**不支持 Expo Go。** 必须使用 Development Build 或正式原生构建；仅重启 Metro、Fast Refresh 或 OTA 更新不能安装原生 SDK。
+## 安装与前置条件
 
-## 2. 分别打包与安装
-
-当前两个包的新增代码采用 MIT 许可证（[Expo 包](LICENSE)、[RN 包](../react-native/LICENSE)），已开放 npm 发布配置，默认标签为 `next`；配置不代表已经发布。第三方 SDK 与运行资源仍遵循各自许可证及发行审核要求。开发、测试和打包使用 Node 22.23.5 / pnpm 10.34.9。
-
-在 `adapters/react-native` 中：
+在实际 Expo 工程中安装已发布版本，以下以 `0.1.1` 为例：
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm typecheck
-pnpm test
-pnpm codegen
-pnpm pack
-```
-
-在本目录 `adapters/expo` 中：
-
-```sh
-pnpm install --frozen-lockfile
-pnpm test
-pnpm pack
-```
-
-Expo 的开发依赖用 `file:../react-native` 提供集成测试资源，仅用于本仓库开发；发布依赖使用正常的 peer 版本范围，不要求消费者拥有此目录结构。开发测试不安装 RN 运行时，因此工具可能提示 React/RN 的未安装 peer；真实 Expo 宿主必须包含匹配的 React/RN。
-
-在实际 Expo 工程里安装两份 `.tgz`：
-
-```sh
-pnpm add /absolute/path/to/react-native-dimina-0.1.0.tgz /absolute/path/to/expo-dimina-plugin-0.1.0.tgz
+npm install react-native-dimina@0.1.1 expo-dimina-plugin@0.1.1
 npx expo install expo-dev-client
 ```
 
-统一预演与发布使用仓库根目录的 `pnpm publish:npm`，默认不上传，真实发布必须显式添加 `--publish`；详见 [npm 发布说明](../../docs/npm-publishing.md)。发布 RN 的不兼容集成资源变更时，需要单独更新 Expo 的 peer 范围与测试，但不要求两个包使用同一个版本号。正式发布前仍须检查各自 tarball、许可、包名和版本。
+版本可用性以 npm registry 为准。尚未发布或需要验证构建时，从 [Actions](https://github.com/xujiehui/dimina-platform/actions/workflows/adapters.yml) 获取两个 `.tgz`，在宿主中同时安装：
 
-## 3. Expo 配置
+```sh
+npm install /absolute/path/to/react-native-dimina-0.1.1.tgz \
+  /absolute/path/to/expo-dimina-plugin-0.1.1.tgz
+```
 
-在 `app.json` 中合并以下插件配置，建议放在 `expo-build-properties` 等通用构建属性插件之后：
+- Node 18+，同时满足 Expo/RN 的更高引擎要求。
+- `react-native-dimina >=0.1.0 <0.2.0`，以及宿主提供的 Expo Config Plugins `>=7.0.0 <59.0.0`。
+- Android 至少 API 26、compileSdk 35、Java 17、Kotlin 2.4.20 和 ARM64；工具链仍须与宿主兼容。
+- iOS 至少 iOS 14、Xcode 16+ / Swift tools 6.0；所用 Expo/RN 可能要求更高版本。
+
+peer 范围不代表整个 Expo SDK 矩阵均已原生构建通过。插件不升级 Gradle wrapper、AGP 或 JDK，也不通过关闭 Kotlin metadata 检查兼容旧工具链。
+
+## 快速配置
+
+### 1. 准备固定 SDK
+
+启用 iOS 前，将官方 SDK 固定到**已安装 RN 包**的 `upstream.json` 提交，放在宿主的 `vendor/dimina`。当前提交为 `387e09833214ab9a8efefcb623cdf213b26400c3`。
+
+SDK 不得放在生成的 `ios/`、`android/` 或 `node_modules` 中，也不依赖项目外符号链接。源码检出、JSSDK 和无 Git 构建记录步骤见 [接入手册](https://github.com/xujiehui/dimina-platform/blob/main/docs/native-integration.md#1-接入路线与准备)。
+
+Android 默认使用固定 Maven 坐标，其远端可用性未验证。接入前确认 SDK/引擎依赖可解析；需要时配置已审核的内部 Maven，不能假设插件会自动构建或下载任意 SDK 源码。
+
+### 2. 注册插件
+
+在 `app.json` 合并以下配置，放在 `expo-build-properties` 等通用属性插件之后：
 
 ```json
 {
@@ -68,70 +68,66 @@ npx expo install expo-dev-client
 }
 ```
 
-只接入 Android 时设置 `"ios": false`；只接入 iOS 时设置 `"android": false`。未禁用 iOS 却缺少有效 `sdkPath` 时，iOS prebuild 明确报错。沿用宿主的 `newArchEnabled`，不自动切换架构。
+只构建 Android 时显式设置 `"ios": false`，只构建 iOS 时设置 `"android": false`。启用 iOS 却缺少有效 SDK 路径会报错。不要将 `react-native-dimina` 注册为插件或重复手动生成同一套宿主注册。
 
-从此前版本迁移时：移除旧名称的包并安装上述新包，在 `plugins` 中仅配置 `expo-dimina-plugin`，业务导入统一使用 `react-native-dimina`；不要同时保留旧插件项。原有 JS API 和本地业务包格式不变。保存手工原生改动后重新生成工程，避免旧手工配置和新自动注册重复。
+### 3. 生成并构建
 
-## 4. 原生接入行为与前提
-
-### iOS
-
-将官方 `didi/dimina` 源码放在 Expo 工程内部的 `vendor/dimina`，固定到**已安装 RN 包**的 `upstream.json` 所指定提交。当前为 `387e09833214ab9a8efefcb623cdf213b26400c3`。
-
-不要把源码放在 `ios/`、`android/`、`node_modules/` 或项目外符号链接中；`prebuild --clean` 可能删除生成目录，EAS 也不能可靠上传项目外文件。插件不隐式下载或更换 SDK。
-
-本地 clone 保留 `.git` 时会检查实际提交。上传 EAS 或复制不带 Git 元数据的源码前，运行 RN 包提供的准备工具：
-
-```sh
-node node_modules/react-native-dimina/scripts/prepare-ios-resources.mjs /absolute/path/to/expo-project/vendor/dimina
-```
-
-工具准备包内 JSSDK 并写入 `dimina-source.json`。EAS 无嵌套 `.git` 时读取该来源记录；它是来源声明，不是 SDK 签名或完整性证明。需要保证源码、来源记录和资源来自同一审核版本。
-
-插件自动链接本地 SPM `Dimina` product、从已安装 RN 包生成 App target 的 Swift 宿主适配文件、在 Swift/ObjC AppDelegate 启动 RN 前注册，并提升最低 iOS 版本而保留更高值。不同的已有 JSSDK、未受管文件或手工注册冲突会被拒绝，不静默覆盖。
-
-容器至少要求 iOS 14、Xcode 16+/Swift tools 6.0；所用 Expo/RN 可能要求更高版本。更换 SDK 路径、移除插件或处理手工接入冲突时，应在保存改动后重新生成原生工程。
-
-### Android
-
-自动配置固定 SDK Maven 坐标、依赖仓库、`minSdk >= 26`、`compileSdk >= 35`、Kotlin 至少 2.4.20、ZIP/JSON 的 `noCompress`，保留宿主更高版本。默认仅 `arm64-v8a`，与当前官方 SDK 的 ABI 一致。
-
-可选项保持不变：`android.sdkCoordinate`（固定坐标）、`mavenRepository`（无凭据的 HTTPS 地址）、`kotlinVersion`（不低于 SDK 要求的正式版）、`arm64Only`（默认 true，false 仅保留宿主 ABI 配置，不代表 SDK 支持其他 ABI）。
-
-不升级 Gradle wrapper、AGP 或 JDK，不跳过 Kotlin metadata 检查。旧 Expo 默认工具链不能原样假定兼容；AGP built-in Kotlin 也不保证采用配置的编译器版本，仍以 RN 包内实际编译器门禁为准。当前固定 SDK 的 JitPack 制品可用性未验证，需要时使用包含引擎及传递依赖的已审核内部 Maven 制品。
-
-完整的原生限制和手动接入依据见 [RN 包文档](../react-native/README.md)。不要在启用 Expo 自动接入后重复执行手工 iOS 接线。
-
-## 5. 生成与调用
-
-准备好 SDK 和适合的工具链后：
+确认原生工具链和 SDK 资源完整，保存已有原生改动后执行：
 
 ```sh
 npx expo prebuild --no-install
-npx expo run:ios
-# 或 Android ARM64 真机：
 npx expo run:android --device
-npx expo start --dev-client
+# Or build iOS with the required Xcode toolchain:
+npx expo run:ios
 ```
 
-业务代码仍然使用 RN 包，而不是把 Expo Config Plugin 当运行时 API：
+按目标平台选择构建命令。已安装原生开发构建后，可通过 `npx expo start --dev-client` 启动开发服务器。Fast Refresh 或 OTA 不能补装原生模块；`prebuild --clean` 前必须备份手工改动。
+
+## 配置选项
+
+- `android: false` / `ios: false`：禁用对应平台。
+- `ios.sdkPath`：SDK 源码在 Expo 工程内的相对目录，iOS prebuild 必填。
+- `android.sdkCoordinate`：固定的 Maven `group:artifact:version`，默认取已安装 RN 包的来源清单。
+- `android.mavenRepository`：无凭据的 HTTPS 地址，默认 `https://jitpack.io`，不接受 Gradle 插值。
+- `android.kotlinVersion`：稳定版本，不低于固定 SDK 的 2.4.20 要求。
+- `android.arm64Only`：默认 `true`；设为 `false` 仅保留宿主 ABI 设置，不扩展 SDK 的 ABI 支持。
+
+沿用宿主的 `newArchEnabled`，不自动切换 RN 架构。配置校验、SPM 注册、原生模板限制和 EAS 构建上下文要求见 [Expo 配置详解](https://github.com/xujiehui/dimina-platform/blob/main/docs/native-integration.md#3-expo-配置详解)。
+
+## 调用小程序
+
+业务 API 与普通 RN 完全相同。完成原生接入后，由宿主提供已授权并核对摘要的设备本地 ZIP 路径：
 
 ```typescript
 import { Dimina } from 'react-native-dimina';
 
-await Dimina.initialize({ debugMode: false });
-await Dimina.installMiniProgram('demo', absoluteReadableZipPath);
-await Dimina.openMiniProgram({ appId: 'demo', path: 'pages/index/index?source=expo' });
+export async function openLocalMiniProgram(
+  applicationId: string,
+  localZipPath: string,
+): Promise<boolean> {
+  await Dimina.initialize({ debugMode: false });
+  const installedVersion = await Dimina.installMiniProgram(applicationId, localZipPath);
+  return Dimina.openMiniProgram({
+    appId: applicationId,
+    versionCode: installedVersion.versionCode,
+  });
+}
 ```
 
-本地包路径必须是宿主可读的绝对文件路径，不是 Asset URI、`file://` 或 `content://`。下载、包授权及签名/摘要验证由宿主负责，启动接受也不等于首屏就绪。插件不代申请所有设备权限，不放宽 ATS/信任设置，不注入账号凭据。
+返回 `true` 仅表示原生启动请求被接受，不是首屏 ready。路径不是 HTTP URL、Asset URI、`file://` 或 `content://`。完整 API、生命周期及包格式见 [RN 包文档](https://github.com/xujiehui/dimina-platform/tree/main/adapters/react-native#readme)。
 
-EAS 构建上下文需要包含 SDK 全部源码、来源记录、运行资源及本地两份安装包；检查 `.gitignore`/`.easignore`，不要只有开发机上存在。已有原生目录被提交时 EAS 可能不执行 prebuild，需要自行更新原生配置。后续 Pods/SPM/Maven 安装仍可能联网，不承诺整个构建离线。
+## 限制与迁移
 
-## 6. 验证方式与边界
+- 面向标准 Groovy Android 工程和标准 Swift/ObjC AppDelegate，不对自定义 Kotlin DSL 或未知模板做近似改写。
+- 不自动申请全部设备权限、放宽 ATS/信任策略或注入账号凭据。
+- EAS 需要 SDK 源码、JSSDK、来源记录和本地依赖进入构建上下文；配置不等于已经执行 EAS 上传或支持离线原生构建。
+- 更换 SDK 或移除插件后须审查并重新生成/调整原生工程。保存手工改动，不能靠卸载 npm 包自动撤销接线。
+- 启用导航增强时使用 `dimina-wechat-navigation` 插件项替代本插件项，但本包仍需安装，避免两套 SDK 接线同时生效。
 
-- `pnpm test`：配置保护、宿主包解析、peer 版本匹配、Swift/ObjC 注册和文件边界。
-- `pnpm verify:prebuild /absolute/path/to/template`：使用官方 Expo 模板运行真实双端 mods 并检查重复生成幂等；可传 SDK 49/54/58 三个已解压的模板目录。
-- `node scripts/verify-packages.cjs /absolute/rn.tgz /absolute/expo.tgz /absolute/pnpm.cjs`：在仓库外临时目录离线安装两份 tarball，核验包内容分离、Expo 入口及 RN 契约资源解析。需要对应依赖已在本机 pnpm 缓存中。
+## 文档、贡献与许可证
 
-模板检查只执行 Config Plugins 的 `compileModsAsync`，SDK 使用配置夹具；安装包检查不启动 RN 运行时。**没有因此新增完整 Expo CLI、Pod/SPM/Maven 解析、原生 App 编译、签名、EAS 云构建或真机通过声明。** 仍面向标准 Groovy Android 模板与标准 Swift/ObjC AppDelegate，不支持自定义 Kotlin DSL 或未知模板的盲目改写。
+- [原生接入与维护手册](https://github.com/xujiehui/dimina-platform/blob/main/docs/native-integration.md)：详细原生配置、资源准备、验证与兼容边界。
+- [构建与发布说明](https://github.com/xujiehui/dimina-platform/blob/main/docs/npm-publishing.md)：源码开发、打包预演及显式发布。
+- [贡献指南](https://github.com/xujiehui/dimina-platform/blob/main/CONTRIBUTING.md)与[安全报告](https://github.com/xujiehui/dimina-platform/blob/main/SECURITY.md)。
+
+本包新增代码采用 [MIT](https://github.com/xujiehui/dimina-platform/blob/main/adapters/expo/LICENSE)。SDK 和运行资源继续遵循上游许可，详见 [第三方组件与分发说明](https://github.com/xujiehui/dimina-platform/blob/main/THIRD_PARTY_NOTICES.md)。

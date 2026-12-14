@@ -1,6 +1,7 @@
 {
   "name": "@dimina-studio/contracts",
   "version": "0.1.0",
+  "description": "定义 Dimina 工程、构建制品、工具进程通信与设备预览协议的共享类型和数据校验规范",
   "private": true,
   "license": "MIT",
   "author": "Endless",

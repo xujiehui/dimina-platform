@@ -1,7 +1,7 @@
 {
   "name": "expo-dimina-plugin",
-  "version": "0.1.0",
-  "description": "Expo Config Plugin for the separately installed Dimina React Native adapter",
+  "version": "0.1.1",
+  "description": "为 Expo 应用配置 Dimina Android/iOS 原生接入，自动完成 SDK 依赖、运行资源与宿主注册接线",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/",

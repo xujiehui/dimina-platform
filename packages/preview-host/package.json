@@ -1,6 +1,7 @@
 {
   "name": "@dimina-studio/preview-host",
   "version": "0.1.0",
+  "description": "基于 Dimina Web 容器的浏览器预览宿主，负责挂载编译后的小程序并管理预览会话",
   "private": true,
   "license": "MIT",
   "author": "Endless",

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Dimina local development workbench proof of concept",
+  "description": "面向 Dimina 小程序的桌面开发者工具，提供工程管理、代码编辑、编译诊断与本地运行预览",
   "author": "Endless",
   "main": "dist/main.cjs",
   "config": {

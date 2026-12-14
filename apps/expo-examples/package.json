@@ -1,6 +1,7 @@
 {
   "name": "dimina-expo-examples",
   "version": "0.1.0",
+  "description": "内置 Dimina 官方小程序与小游戏示例的 Expo 应用，展示离线包安装、原生容器启动与宿主集成",
   "private": true,
   "license": "MIT",
   "main": "index.ts",

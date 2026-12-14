@@ -6,7 +6,7 @@
 2. `expo-dimina-plugin`：使用 RN 包的 Expo 工程配置。
 3. `dimina-wechat-navigation`：可选的导航增强，使用已安装的基础包。
 
-三个包已移除 `private: true`，版本仍为 `0.1.0`；`publishConfig` 显式指定 npm 官方 registry、公开访问和默认 `next` 标签。根工程、CLI、内部库与 App 继续保留发布保护。修改发布配置不等于已经发布，也不改变各包 README 中的原生兼容性与许可限制。
+三个包已移除 `private: true`，当前待发布版本为 `0.1.1`；`publishConfig` 显式指定 npm 官方 registry、公开访问和默认 `next` 标签。根工程、CLI、内部库与 App 继续保留发布保护。修改发布配置不等于已经发布，也不改变各包 README 中的原生兼容性与许可限制。
 
 ## GitHub Actions 构建
 

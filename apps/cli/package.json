@@ -2,6 +2,7 @@
   "name": "@dimina-studio/cli",
   "private": true,
   "version": "0.1.0",
+  "description": "面向 Dimina 小程序的命令行开发工具，支持模板创建、工具链检查、源码编译与移动 ZIP 导出",
   "license": "MIT",
   "author": "Endless",
   "type": "module",

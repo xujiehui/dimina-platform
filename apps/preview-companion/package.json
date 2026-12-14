@@ -1,6 +1,7 @@
 {
   "name": "dimina-preview-companion",
   "version": "0.1.0",
+  "description": "Dimina 小程序真机预览配套应用，通过局域网扫码下载、校验并交由原生容器安装运行测试包",
   "private": true,
   "license": "MIT",
   "author": "Endless",
