@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - '!apps/preview-companion'
+  - '!apps/expo-examples'
+  - packages/*
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+  - node
+  - oxc-parser

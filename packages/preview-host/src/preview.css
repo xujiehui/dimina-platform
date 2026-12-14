@@ -1,0 +1,5 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+body { display: flex; flex-direction: column; background: #f2f5f3; }
+#preview-status { flex: 0 0 auto; padding: 8px 10px; font-size: 11px; line-height: 1.5; background: #e4ece7; color: #385142; overflow-wrap: anywhere; }
+#preview-status[data-state="error"] { background: #fae8e6; color: #822e29; }
+#miniapp { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; }

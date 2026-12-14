@@ -1,0 +1,24 @@
+def minimumCompilerVersion = project.ext.diminaMinimumKotlinCompilerVersion.toString()
+def compilerClasspath = configurations.findByName('kotlinCompilerClasspath')
+if (compilerClasspath == null) {
+    throw new GradleException('Dimina cannot identify the Kotlin compiler classpath. Configure a supported Kotlin Android toolchain before building this adapter.')
+}
+
+// Inspect the compiler actually selected for compilation, not Gradle's embedded
+// Kotlin or a host property that may differ from AGP's built-in Kotlin version.
+compilerClasspath.incoming.afterResolve { compilerDependencies ->
+    def compilerComponent = compilerDependencies.resolutionResult.allComponents.find { component ->
+        component.moduleVersion?.group == 'org.jetbrains.kotlin' &&
+            component.moduleVersion?.name == 'kotlin-compiler-embeddable'
+    }
+    def compilerVersion = compilerComponent?.moduleVersion?.version
+    def isStableVersion = compilerVersion != null && compilerVersion ==~ /\d+\.\d+\.\d+/
+    if (!isStableVersion || org.gradle.util.GradleVersion.version(compilerVersion) <
+            org.gradle.util.GradleVersion.version(minimumCompilerVersion)) {
+        throw new GradleException(
+            "Dimina requires Kotlin compiler ${minimumCompilerVersion} or newer; resolved ${compilerVersion ?: 'unknown'}. " +
+            'Align the host Kotlin/AGP/Gradle toolchain with the pinned SDK (see the adapter README). ' +
+            'The adapter will not upgrade the host or skip Kotlin metadata checks.'
+        )
+    }
+}

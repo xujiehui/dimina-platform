@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "defaultTemplateId": "base",
+  "templates": [
+    {
+      "id": "base",
+      "name": "Base Mini Program",
+      "description": "Official examples of mini program APIs, components, and rendering features.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "host-appearance",
+      "name": "Host Appearance",
+      "description": "Demonstrates adapting a mini program to the host application's appearance.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "mpx-demo",
+      "name": "Mpx Demo",
+      "description": "An official mini program example built with the Mpx framework.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "subpackages",
+      "name": "Subpackages",
+      "description": "Demonstrates mini program subpackages and shared application resources.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "taro-todo",
+      "name": "Taro Todo",
+      "description": "A todo application built with Taro and compiled for mini programs.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "vant",
+      "name": "Vant Components",
+      "description": "Official mini program examples using the Vant component library.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "weui",
+      "name": "WeUI Components",
+      "description": "Official mini program examples using WeUI styles and components.",
+      "compileType": "miniprogram"
+    },
+    {
+      "id": "air-battle",
+      "name": "Air Battle",
+      "description": "A Canvas 2D space shooter demonstrating the mini game runtime.",
+      "compileType": "game"
+    }
+  ]
+}

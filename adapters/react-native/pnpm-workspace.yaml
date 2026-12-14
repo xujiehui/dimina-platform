@@ -1,0 +1,3 @@
+# Keep native tooling separate from the desktop product's dependency graph.
+packages:
+  - .

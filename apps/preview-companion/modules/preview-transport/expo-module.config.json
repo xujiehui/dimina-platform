@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "ios"],
+  "apple": {
+    "modules": ["PreviewTransportModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.previewer.PreviewTransportModule"]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "dimina-tools",
+  "publisher": "dimina-local",
+  "displayName": "Dimina Tools",
+  "description": "Dimina project and build commands backed by an isolated compiler service.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Endless",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "extensionKind": ["workspace"],
+  "main": "./dist/extension.cjs",
+  "activationEvents": ["workspaceContains:studio.project.json", "onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Dimina creates projects and launches a compiler process only in trusted workspaces."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "The local compiler requires filesystem-backed projects."
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "dimina.createProject", "title": "Dimina: 新建工程 (Create Project)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.openProject", "title": "Dimina: 导入工程 (Open Project)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.build", "title": "Dimina: 编译工程 (Build Project)", "icon": "$(play)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.cancelBuild", "title": "Dimina: 取消编译 (Cancel Build)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.exportMobilePackage", "title": "Dimina: Export Mobile ZIP (Last Successful Build)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.devicePreview", "title": "Dimina: 预览成功构建 (Preview on Device / LAN)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.buildAndDevicePreview", "title": "Dimina: 编译并真机预览 (LAN)", "icon": "$(device-mobile)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.projectDetails", "title": "Dimina: 项目与预览指南", "icon": "$(info)" },
+      { "command": "dimina.stopDevicePreview", "title": "Dimina: 停止真机预览 (Stop Device Preview)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.preview", "title": "Dimina: Open Live Preview", "icon": "$(device-mobile)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.showSimulator", "title": "Dimina: Show Simulator", "icon": "$(device-mobile)" },
+      { "command": "dimina.reloadPreview", "title": "Dimina: Reload Preview", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.closePreview", "title": "Dimina: Stop Preview", "icon": "$(debug-stop)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.showDebugger", "title": "Dimina: Show Debugger", "icon": "$(debug-console)", "enablement": "isWorkspaceTrusted" },
+      { "command": "dimina.showOutput", "title": "Dimina: 编译日志 (Show Build Output)" }
+    ],
+    "configurationDefaults": {
+      "workbench.secondarySideBar.defaultVisibility": "hidden"
+    },
+    "viewsContainers": {
+      "panel": [
+        { "id": "diminaDebugger", "title": "\u8c03\u8bd5\u5668", "icon": "media/debugger.svg" }
+      ]
+    },
+    "views": {
+      "diminaDebugger": [
+        { "id": "dimina.debuggerConsole", "name": "\u8c03\u8bd5\u63a7\u5236\u53f0", "type": "webview", "contextualTitle": "Dimina \u8c03\u8bd5\u5668" }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        { "command": "dimina.closePreview", "when": "view == dimina.previewSimulator", "group": "navigation" }
+      ],
+      "editor/title": [
+        { "command": "dimina.build", "when": "isWorkspaceTrusted && resourceFilename == studio.project.json", "group": "navigation@1" },
+        { "command": "dimina.buildAndDevicePreview", "when": "isWorkspaceTrusted && resourceFilename == studio.project.json", "group": "navigation@2" },
+        { "command": "dimina.preview", "when": "isWorkspaceTrusted && resourceFilename == studio.project.json", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "Dimina",
+      "properties": {
+        "dimina.nodeExecutable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Absolute Node >=22.22.3 executable path for an explicit machine override. Empty uses the bundled, platform-specific Node 22.23.5 (or the selected toolchain's Node), never the extension host runtime."
+        },
+        "dimina.toolchainDirectory": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Absolute deployed toolchain directory containing Node and compiler/package.json with production @dimina/compiler dependencies. Empty uses the self-contained built-in extension runtime. The source workspace toolchain is used only during source extension development; no project dependencies or install scripts are executed on import."
+        }
+      }
+    }
+  }
+}

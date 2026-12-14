@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "toolchainId": "dimina-dmcc-1.3.3-node22-poc-v1",
+  "stage": "S0-desktop-poc",
+  "node": {
+    "minimumVersion": "22.22.3",
+    "assembly": "Copy the exact Node executable used by prepare:toolchain; record version and SHA-256 in generated manifest"
+  },
+  "compiler": {
+    "package": "@dimina/compiler",
+    "version": "1.3.3",
+    "source": "npm",
+    "integrity": "sha512-Q2upv5H8DMUBvp7sR/KW3i2UerEonFeJeDDmmW7QwhuA4nBvxH2Wv4ekuiGHQcVB5eQTmEtE+rH2g3fjEehjpQ==",
+    "mode": "ESM CLI child process, full build, source map and compatibility report"
+  },
+  "preview": {
+    "assetPackage": "@dimina-kit/devkit",
+    "version": "0.2.0",
+    "diminaGitHash": "a66e5b7b4a1b207950477610d56d799a6c9213e6",
+    "adaptation": "Static Web container snapshot only; replace demo bootstrap; no third-party compiler or proxy",
+    "provenance": "apps/studio/dist/preview/runtime/provenance.json",
+    "compatibilityScope": "Bundled starter smoke test only; native and real business compatibility not verified"
+  },
+  "desktop": {
+    "electron": "40.10.6",
+    "selectionReason": "Local macOS 12 PoC compatibility; do not treat this as a production support/security baseline",
+    "targetMatrix": ["darwin-arm64", "darwin-x64", "win32-x64"],
+    "releaseStatus": "unsigned-internal-poc"
+  },
+  "dependencyLock": "pnpm-lock.yaml",
+  "generatedAssemblyManifest": "apps/studio/resources/toolchain/manifest.json"
+}

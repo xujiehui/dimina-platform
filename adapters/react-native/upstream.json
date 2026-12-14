@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/didi/dimina",
+  "commit": "387e09833214ab9a8efefcb623cdf213b26400c3",
+  "android": {
+    "sourceVersion": "1.9.3-beta.3",
+    "minimumKotlinCompilerVersion": "2.4.20",
+    "mavenCoordinate": "com.github.didi.dimina:dimina:387e09833214ab9a8efefcb623cdf213b26400c3",
+    "mavenArtifactVerified": false,
+    "minSdk": 26,
+    "abis": ["arm64-v8a"]
+  },
+  "ios": {
+    "product": "Dimina",
+    "swiftToolsVersion": "6.0",
+    "sdkMinimumOS": "14.0",
+    "requiresPreparedLocalResources": true
+  }
+}

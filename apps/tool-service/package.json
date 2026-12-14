@@ -1,0 +1,11 @@
+{
+  "name": "@dimina-studio/tool-service",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Endless",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.3"
+  }
+}

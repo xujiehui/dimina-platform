@@ -1,0 +1,9 @@
+{
+  "name": "@dimina-studio/tool-core",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Endless",
+  "type": "module",
+  "exports": "./src/index.ts"
+}

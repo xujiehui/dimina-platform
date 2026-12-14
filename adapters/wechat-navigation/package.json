@@ -1,0 +1,47 @@
+{
+  "name": "dimina-wechat-navigation",
+  "version": "0.1.0",
+  "description": "Opt-in Android and iOS WeChat-style navigation for Dimina hosts without modifying the RN or Expo adapters",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xujiehui/dimina-platform.git",
+    "directory": "adapters/wechat-navigation"
+  },
+  "homepage": "https://github.com/xujiehui/dimina-platform/tree/main/adapters/wechat-navigation#readme",
+  "bugs": {
+    "url": "https://github.com/xujiehui/dimina-platform/issues"
+  },
+  "main": "scripts/prepare-sdk.cjs",
+  "files": [
+    "app.plugin.js",
+    "plugin",
+    "scripts",
+    "android",
+    "upstream.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "peerDependencies": {
+    "expo-dimina-plugin": ">=0.1.0 <0.2.0",
+    "react-native-dimina": ">=0.1.0 <0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "expo-dimina-plugin": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@expo/config-plugins": "^58.0.14",
+    "expo-dimina-plugin": "file:../expo",
+    "react-native-dimina": "file:../react-native"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@10.34.9"
+}

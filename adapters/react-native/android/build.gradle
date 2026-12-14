@@ -1,0 +1,87 @@
+apply plugin: 'com.android.library'
+
+def reactNativeDirectory = findProperty('DiminaReactNative_reactNativeDir')
+def reactNativePackagePath = reactNativeDirectory ? file("${reactNativeDirectory}/package.json") : file(
+    providers.exec {
+        workingDir rootProject.projectDir
+        commandLine(System.getenv('NODE_BINARY') ?: 'node', '--print', "require.resolve('react-native/package.json')")
+    }.standardOutput.asText.get().trim()
+)
+def reactNativePackage = new groovy.json.JsonSlurper().parse(reactNativePackagePath)
+def reactNativeMinorVersion = reactNativePackage.version.tokenize('.')[1].toInteger()
+def newArchitectureEnabled = reactNativeMinorVersion >= 82 || findProperty('newArchEnabled')?.toString() == 'true'
+if (newArchitectureEnabled && reactNativeMinorVersion < 71) {
+    throw new GradleException('Dimina TurboModule requires React Native 0.71+. Use the legacy bridge on RN 0.60-0.70.')
+}
+if (newArchitectureEnabled) {
+    apply plugin: 'com.facebook.react'
+}
+
+def androidPluginMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+if (androidPluginMajor < 9 || findProperty('android.builtInKotlin')?.toString() == 'false') {
+    apply plugin: 'org.jetbrains.kotlin.android'
+}
+
+def upstream = new groovy.json.JsonSlurper().parse(file('../upstream.json'))
+def sdkProjectPath = findProperty('DiminaReactNative_sdkProjectPath')
+def sdkCoordinate = findProperty('DiminaReactNative_sdkCoordinate') ?: upstream.android.mavenCoordinate
+ext.diminaMinimumKotlinCompilerVersion = upstream.android.minimumKotlinCompilerVersion
+def sourceManifestPath = findProperty('DiminaReactNative_sdkSourceManifest')
+if (sourceManifestPath) {
+    def manifestFile = rootProject.file(sourceManifestPath.toString()).canonicalFile
+    def sourceManifest = new groovy.json.JsonSlurper().parse(manifestFile)
+    def includedSdkDirectory = new File(manifestFile.parentFile, 'android').canonicalFile
+    def isIncludedSourceBuild = gradle.includedBuilds.any { it.projectDir.canonicalFile == includedSdkDirectory }
+    def compilerVersion = sourceManifest.versionLock?.versions?.kotlin?.compatible
+    if (sourceManifest.schemaVersion != 1 || sourceManifest.upstream?.commit != upstream.commit ||
+        sourceManifest.versionLock?.compileSdk?.compatible != 34 || !isIncludedSourceBuild ||
+        !(compilerVersion instanceof String) || compilerVersion != '2.0.21') {
+        throw new GradleException('Invalid API 34 SDK source manifest or included build. Prebuilt SDK compiler requirements cannot be overridden.')
+    }
+    // This source variant is rebuilt with Kotlin 2.0.21; the published AAR still requires 2.4.20.
+    ext.diminaMinimumKotlinCompilerVersion = compilerVersion
+}
+apply from: file('verify-kotlin-toolchain.gradle')
+
+if (newArchitectureEnabled) {
+    react {
+        jsRootDir = file('../src')
+        libraryName = 'DiminaSpec'
+        codegenJavaPackageName = 'com.diminasuperapp.reactnative'
+    }
+}
+
+android {
+    namespace 'com.diminasuperapp.reactnative'
+    compileSdk rootProject.ext.has('compileSdkVersion') ? rootProject.ext.compileSdkVersion : (reactNativeMinorVersion >= 88 ? 37 : 35)
+
+    defaultConfig {
+        minSdk 26
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets.main.java {
+        srcDir(reactNativeMinorVersion >= 75 ? 'src/package-modern/java' : 'src/package-legacy/java')
+        if (!newArchitectureEnabled) srcDir 'src/oldarch/java'
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    def reactArtifact = reactNativeMinorVersion >= 71 ? 'react-android' : 'react-native'
+    implementation "com.facebook.react:${reactArtifact}:${reactNativePackage.version}"
+    if (sdkProjectPath) {
+        implementation project(sdkProjectPath.toString())
+    } else {
+        implementation sdkCoordinate.toString()
+    }
+}

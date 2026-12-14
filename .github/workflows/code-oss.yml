@@ -1,0 +1,57 @@
+name: Standalone Code OSS product
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-product:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: pnpm
+      - name: Install native build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config python3 libkrb5-dev libsecret-1-dev libx11-dev libxkbfile-dev libxkbcommon-dev libasound2-dev libgbm-dev libgtk-3-dev libnss3 xvfb
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Prepare fixed upstream source
+        run: pnpm code-oss:prepare
+      - name: Assemble independent Dimina extension and compiler payload
+        run: pnpm code-oss:assemble
+      - name: Compile using the relocated bundled runtime
+        run: pnpm test:code-oss-runtime
+      - name: Read the reviewed base Node version
+        id: base
+        run: node -e 'const fs = require("node:fs"); const lock = JSON.parse(fs.readFileSync("toolchains/code-oss.lock.json", "utf8")); fs.appendFileSync(process.env.GITHUB_OUTPUT, `node=${lock.nodeVersion}\n`);'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ steps.base.outputs.node }}
+      - name: Check base build host
+        run: node scripts/code-oss.mjs doctor
+      - name: Build Code OSS and preinstall the Dimina payload
+        run: node scripts/code-oss.mjs build
+      - name: Verify the standalone product identity and built-in extension
+        run: node scripts/code-oss.mjs verify
+      - name: Execute the built product CLI, not installed VS Code
+        run: xvfb-run -a out/code-oss/linux-x64/bin/dimina-studio --version
+      - name: Archive the unsigned product preserving executable permissions
+        run: tar -C out/code-oss -czf "$RUNNER_TEMP/dimina-studio-linux-x64.tar.gz" linux-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-dimina-studio-linux-x64
+          path: ${{ runner.temp }}/dimina-studio-linux-x64.tar.gz
+          retention-days: 7

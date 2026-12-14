@@ -1,0 +1,16 @@
+{
+  "name": "@dimina-studio/studio",
+  "productName": "Dimina Studio PoC",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Dimina local development workbench proof of concept",
+  "author": "Endless",
+  "main": "dist/main.cjs",
+  "config": {
+    "forge": "./forge.config.cjs"
+  },
+  "devDependencies": {
+    "electron": "40.10.6"
+  }
+}

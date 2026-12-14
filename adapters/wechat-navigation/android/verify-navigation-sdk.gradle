@@ -1,0 +1,68 @@
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.security.MessageDigest
+
+// Frozen navigation preparation policy; this root script never reads or changes the RN package.
+def expectedUpstreamCommit = '387e09833214ab9a8efefcb623cdf213b26400c3'
+def expectedUpstreamKotlinVersion = '2.4.20'
+def failNavigation = { String message -> throw new GradleException('Invalid Dimina navigation SDK: ' + message) }
+def manifestPath = rootProject.findProperty('DiminaWechatNavigation_manifest')
+if (!manifestPath) failNavigation('missing DiminaWechatNavigation_manifest property')
+def manifestFile = rootProject.file(manifestPath.toString()).absoluteFile
+def sourceDirectory = manifestFile.parentFile
+def expectedAndroidDirectory = new File(sourceDirectory, 'android').canonicalFile
+def checkPlainPath = { File candidate ->
+    def current = candidate.toPath().toAbsolutePath().normalize()
+    while (current != null) {
+        if (Files.isSymbolicLink(current)) failNavigation('symlinked SDK input: ' + candidate)
+        current = current.parent
+    }
+}
+checkPlainPath(manifestFile)
+if (!manifestFile.isFile()) failNavigation('missing preparation manifest')
+def manifest = new JsonSlurper().parse(manifestFile)
+def base = manifest.base
+if (manifest.schemaVersion != 1 || manifest.kind != 'dimina-navigation-sdk' ||
+    manifest.navigationStyle != 'wechat' || manifest.navigationRevision != 'wechat-v1' ||
+    manifest.upstream?.commit != expectedUpstreamCommit || !(manifest.inputs instanceof Map) ||
+    !(base?.sha256 ==~ /[a-f0-9]{64}/)) {
+    failNavigation('unsupported source, style or preparation format')
+}
+if (!gradle.includedBuilds.any { it.projectDir.canonicalFile == expectedAndroidDirectory }) {
+    failNavigation('prepared SDK is not an included source build')
+}
+if (base.kind == 'api34') {
+    if (base.compileSdk != 34 || base.kotlinVersion != '2.0.21' ||
+        manifest.versionLock?.compileSdk?.compatible != 34 ||
+        manifest.versionLock?.versions?.kotlin?.compatible != '2.0.21') {
+        failNavigation('invalid compatibility source policy')
+    }
+} else if (base.kind != 'upstream' || base.compileSdk != 35 ||
+    base.kotlinVersion != expectedUpstreamKotlinVersion) {
+    failNavigation('official source compiler requirements cannot be overridden')
+}
+def requiredInputs = [
+    'LICENSE', 'android/settings.gradle.kts', 'android/dimina/build.gradle.kts',
+    'android/dimina/src/main/kotlin/com/didi/dimina/ui/container/DiminaActivity.kt',
+    'android/dimina/src/main/kotlin/com/didi/dimina/common/MenuButtonGeometry.kt',
+    'shared/jssdk/config.json', 'shared/jssdk/main.zip',
+]
+if (!manifest.inputs.keySet().containsAll(requiredInputs)) failNavigation('incomplete SDK input inventory')
+manifest.inputs.each { filename, expected ->
+    if (!(filename instanceof String) || filename.contains('\\') || filename.contains(':') ||
+        filename.split('/', -1).any { it in ['', '.', '..'] } ||
+        !(expected.sha256 ==~ /[a-f0-9]{64}/) || !(expected.mode in ['100644', '100755'])) {
+        failNavigation('unsafe input inventory entry')
+    }
+    def inputFile = new File(sourceDirectory, filename)
+    if (!inputFile.canonicalPath.startsWith(sourceDirectory.canonicalPath + File.separator)) failNavigation('input escaped SDK root')
+    checkPlainPath(inputFile)
+    if (!inputFile.isFile()) failNavigation('missing input: ' + filename)
+    def digest = MessageDigest.getInstance('SHA-256')
+    inputFile.withInputStream { stream ->
+        byte[] buffer = new byte[65536]
+        int bytesRead
+        while ((bytesRead = stream.read(buffer)) != -1) digest.update(buffer, 0, bytesRead)
+    }
+    if (digest.digest().encodeHex().toString() != expected.sha256) failNavigation('modified input: ' + filename)
+}

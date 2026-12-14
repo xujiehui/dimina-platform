@@ -1,0 +1,13 @@
+{
+  "name": "@dimina-studio/dimina-adapter",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Endless",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@dimina/compiler": "1.3.3",
+    "typescript": "6.0.3"
+  }
+}

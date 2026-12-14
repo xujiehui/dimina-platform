@@ -1,0 +1,857 @@
+RECONSTRUCTED THIRD-PARTY LICENSE AND COPYRIGHT SUPPLEMENT
+Taro todo mini-program distribution
+
+Distribution source: https://github.com/didi/dimina/tree/bbab5e96948d80e102dbbd374012f257aa00cf89/examples/miniprogram/taro-todo
+
+This document supplements notices for identified code. It does not recover
+the missing upstream taro.js.LICENSE.txt, vendors.js.LICENSE.txt or
+pages/index/index.js.LICENSE.txt. Copies at these paths intentionally contain
+the same over-inclusive aggregate; original per-chunk notice membership is
+unknown. This is not a complete SBOM, legal opinion or compliance guarantee.
+
+Only React 17.0.2 is established directly by an embedded version in the
+inspected Taro distribution. All other tags, commits and package releases
+below are official license-comparison references, not claims of exact
+bundled build versions. The Taro source LICENSE has a blank copyright holder
+after Copyright (c) 2018; that original text is not filled in or invented.
+
+Full official source texts follow, including Yahoo BSD-3-Clause terms,
+Microsoft Apache-2.0 licenses and standalone CopyrightNotice files. The
+original source bytes are retained within each labeled boundary. The
+upstream repository-level Apache license remains separate and unchanged.
+
+The redux-devtools-extension license is a separately pinned official
+repository snapshot. The compared 2.13.9 npm archive had no LICENSE and its
+advertised gitHead was unavailable; historical attachment recovery is not
+claimed. This attribution covers its npm wrapper, not the browser extension.
+
+All webpack module IDs 0..74 were reviewed: 48, 49 and 72 are absent.
+Modules 60 and 62..69 are empty style placeholders. Reselect is inline in
+page module 70, not module 68. Application/demo constants and reducers are
+separate from the third-party implementations identified in this document.
+No Lodash, core-js or regenerator inclusion is asserted from dependency
+metadata alone. Further unrecognized or historical notices remain possible.
+
+==============================================================================
+Section 1: Taro code family
+License: MIT
+Official repository: https://github.com/NervJS/taro
+License comparison ref: v3.3.0
+Source path: LICENSE
+Git blob SHA-1: ab602974d200aa6849e6ad8220951ef9a78d9f08
+Raw source SHA-256: 83e4dd21429a91fb7cea67a476032a9641425e5355df2e0f589a738b6ec9fd2c
+Official raw text URL: https://raw.githubusercontent.com/NervJS/taro/v3.3.0/LICENSE
+Evidence: taro.js modules 0, 2, 11, 26, 27, 42, 50, 52, 73, 74 expose shared utilities, runtime, React renderer/application adapters and WeChat API integration. Comparison license ref only; bundled Taro versions are unknown. The original Copyright (c) 2018 line has a blank holder and is retained unchanged.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) 2018 
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 2: React
+License: MIT
+Official repository: https://github.com/facebook/react
+License comparison ref: v17.0.2
+Source path: LICENSE
+Git blob SHA-1: b96dcb0480a0b0be0727976e5202a1e7b23edc3f
+Raw source SHA-256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+Official raw text URL: https://raw.githubusercontent.com/react/react/v17.0.2/LICENSE
+Evidence: vendors.js modules 1 -> 53; module 53 embeds t.version="17.0.2". React 17.0.2 is the only exact version established directly in the inspected Taro JavaScript distribution.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 3: React JSX runtime
+License: MIT
+Official repository: https://github.com/facebook/react
+License comparison ref: v17.0.2
+Source path: LICENSE
+Git blob SHA-1: b96dcb0480a0b0be0727976e5202a1e7b23edc3f
+Raw source SHA-256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+Official raw text URL: https://raw.githubusercontent.com/react/react/v17.0.2/LICENSE
+Evidence: vendors.js modules 7 -> 61 implement jsx/jsxs through React internals. Official react@17.0.2 production headers were compared; the JSX module itself has no independent embedded version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 4: ReactIs implementation A
+License: MIT
+Official repository: https://github.com/facebook/react
+License comparison ref: v16.13.1
+Source path: LICENSE
+Git blob SHA-1: b96dcb0480a0b0be0727976e5202a1e7b23edc3f
+Raw source SHA-256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+Official raw text URL: https://raw.githubusercontent.com/react/react/v16.13.1/LICENSE
+Evidence: vendors.js modules 54 -> 55, also imported through module 38. The 43 literal values match the official react-is@16.13.1 production source; comparison does not establish an exact build dependency version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 5: ReactIs implementation B
+License: MIT
+Official repository: https://github.com/facebook/react
+License comparison ref: v17.0.2
+Source path: LICENSE
+Git blob SHA-1: b96dcb0480a0b0be0727976e5202a1e7b23edc3f
+Raw source SHA-256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+Official raw text URL: https://raw.githubusercontent.com/react/react/v17.0.2/LICENSE
+Evidence: vendors.js modules 45 -> 56 contain a second ReactIs implementation including react.block, react.server.block, react.debug_trace_mode and react.legacy_hidden symbols. react-is@17.0.2 was a comparison release only.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 6: Scheduler
+License: MIT
+Official repository: https://github.com/facebook/react
+License comparison ref: v17.0.2
+Source path: LICENSE
+Git blob SHA-1: b96dcb0480a0b0be0727976e5202a1e7b23edc3f
+Raw source SHA-256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+Official raw text URL: https://raw.githubusercontent.com/react/react/v17.0.2/LICENSE
+Evidence: vendors.js modules 35 -> 59 implement unstable_scheduleCallback and other scheduler APIs. The official scheduler@0.20.2 production file was compared; the root license ref is not a claim of the shipped scheduler version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 7: React reconciler
+License: MIT
+Official repository: https://github.com/facebook/react
+License comparison ref: v17.0.2
+Source path: LICENSE
+Git blob SHA-1: b96dcb0480a0b0be0727976e5202a1e7b23edc3f
+Raw source SHA-256: 52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+Official raw text URL: https://raw.githubusercontent.com/react/react/v17.0.2/LICENSE
+Evidence: vendors.js modules 46 -> 57 implement the host reconciler and createContainer; taro.js module 27 imports module 46. react-reconciler@0.26.2 was the official comparison release, not an established exact version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 8: ReactRedux
+License: MIT
+Official repository: https://github.com/reduxjs/react-redux
+License comparison ref: 86e962edf8ed077cf720e8e089876227d943dfe8
+Source path: LICENSE.md
+Git blob SHA-1: 55bc8dfbe90cb54a2d6611e97007e5ee026486da
+Raw source SHA-256: f2da73c752c6b87624755edacf927cbd915fa76555d383e74494bad4a5155ab3
+Official raw text URL: https://raw.githubusercontent.com/reduxjs/react-redux/86e962edf8ed077cf720e8e089876227d943dfe8/LICENSE.md
+Evidence: vendors.js module 18 contains context, linked subscription listeners, Provider and connect implementations; module 20 contains the isomorphic effect helper. Source commit is the react-redux@7.2.4 license comparison gitHead, not an exact bundled version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) 2015-present Dan Abramov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 9: classnames
+License: MIT
+Official repository: https://github.com/JedWatson/classnames
+License comparison ref: 30bd487050de10a016ed2abfd6e602619d166ddc
+Source path: LICENSE
+Git blob SHA-1: d8e561e950ea80e147ae596cd0327a37848f8e95
+Raw source SHA-256: ab07a82131ec6ba27884b9533c95c4d8354edbbb38c9c24736e65874eddf10b4
+Official raw text URL: https://raw.githubusercontent.com/JedWatson/classnames/30bd487050de10a016ed2abfd6e602619d166ddc/LICENSE
+Evidence: pages/index/index.js module 23 implements hasOwnProperty-based conditional class names, recursive array handling and join(" "). Comparison source is classnames@2.2.6; exact build version unknown.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) 2017 Jed Watson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 10: hoist-non-react-statics
+License: BSD-3-Clause
+Official repository: https://github.com/mridgway/hoist-non-react-statics
+License comparison ref: 1b5fb0b06856f196544ff2dda54c9a15e451522e
+Source path: LICENSE.md
+Git blob SHA-1: 2464f59ec1f7b6765cd487f8fa6a4148951a8eab
+Raw source SHA-256: eb32ff0ec52b6ea86e3d3e06c6ad1b68ee03798b6729af13919f6d5c14b368f3
+Official raw text URL: https://raw.githubusercontent.com/mridgway/hoist-non-react-statics/1b5fb0b06856f196544ff2dda54c9a15e451522e/LICENSE.md
+Evidence: vendors.js module 38 contains React static exclusion tables and recursive static property copying. Comparison source is hoist-non-react-statics@3.3.2. Its Yahoo BSD license is retained in full, not relabeled MIT.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+Software License Agreement (BSD License)
+========================================
+
+Copyright (c) 2015, Yahoo! Inc. All rights reserved.
+----------------------------------------------------
+
+Redistribution and use of this software in source and binary forms, with or
+without modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the name of Yahoo! Inc. nor the names of YUI's contributors may be
+    used to endorse or promote products derived from this software without
+    specific prior written permission of Yahoo! Inc.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 11: object-assign
+License: MIT
+Official repository: https://github.com/sindresorhus/object-assign
+License comparison ref: a89774b252c91612203876984bbd6addbe3b5a0e
+Source path: license
+Git blob SHA-1: 654d0bfe943437d43242325b1fbcff5f400d84ee
+Raw source SHA-256: 6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c
+Official raw text URL: https://raw.githubusercontent.com/sindresorhus/object-assign/a89774b252c91612203876984bbd6addbe3b5a0e/license
+Evidence: vendors.js module 33 contains Object.assign fallback validation, property-order tests and enumerable Symbol copying. Comparison source is object-assign@4.1.1; exact build version unknown.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 12: InversifyJS
+License: MIT
+Official repository: https://github.com/inversify/InversifyJS
+License comparison ref: 9098a14ebc61a47e3c3abf8937561de3911a53de
+Source path: LICENSE
+Git blob SHA-1: a4d712b21b1ff0beca11bf6939706e096dffb133
+Raw source SHA-256: bcb17487689c15a9124a3c11995c95a74150f5c1a3350aa86ec4753510bb4795
+Official raw text URL: https://raw.githubusercontent.com/inversify/InversifyJS/9098a14ebc61a47e3c3abf8937561de3911a53de/LICENSE
+Evidence: vendors.js module 4 contains NAMED_TAG, INJECT_TAG, MULTI_INJECT_TAG, binding/request logic and Container; taro.js module 2 imports it. Comparison source is inversify@5.1.1; exact build version unknown.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) 2015-2017 Remo H. Jansen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 13: Redux
+License: MIT
+Official repository: https://github.com/reduxjs/redux
+License comparison ref: v4.2.1
+Source path: LICENSE.md
+Git blob SHA-1: 55bc8dfbe90cb54a2d6611e97007e5ee026486da
+Raw source SHA-256: f2da73c752c6b87624755edacf927cbd915fa76555d383e74494bad4a5155ab3
+Official raw text URL: https://raw.githubusercontent.com/reduxjs/redux/v4.2.1/LICENSE.md
+Evidence: vendors.js module 17 exports createStore, legacy_createStore, combineReducers, applyMiddleware and compose and includes @@redux/INIT and the minified Redux error URL. v4.2.1 is a license comparison ref, not an established build version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) 2015-present Dan Abramov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 14: redux-devtools-extension npm wrapper
+License: MIT
+Official repository: https://github.com/zalmoxisus/redux-devtools-extension
+License comparison ref: 955cfc4f9c2ed7b4212ad8ff50883ad322051678
+Source path: LICENSE
+Git blob SHA-1: b34f293474f4a7db016786bf4bf4293dcd39aa35
+Raw source SHA-256: 52a08ef33e71f14b082bc9bc9451371d14bf7dec2d7de94d4d66ccd59728d75f
+Official raw text URL: https://raw.githubusercontent.com/zalmoxisus/redux-devtools-extension/955cfc4f9c2ed7b4212ad8ff50883ad322051678/LICENSE
+Evidence: app.js module 47 contains composeWithDevTools, devToolsEnhancer and __REDUX_DEVTOOLS_EXTENSION_COMPOSE__, matching the small npm wrapper compared with 2.13.9. This is not the browser extension. The npm archive omits LICENSE and its advertised gitHead was unavailable; this is a separately pinned official repository license snapshot.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) 2015-present Mihail Diordiev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 15: Babel runtime helpers
+License: MIT
+Official repository: https://github.com/babel/babel
+License comparison ref: v7.14.0
+Source path: LICENSE
+Git blob SHA-1: f31575ec773bb199aeb7c0d0f1612cfe1c7038f1
+Raw source SHA-256: 117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76
+Official raw text URL: https://raw.githubusercontent.com/babel/babel/v7.14.0/LICENSE
+Evidence: vendors.js modules 3,5,6,8,9,10,12,15,16,19,21,22,24,25,28,29,30,31,32,39,40,41 and taro.js modules 34,36,37,43,44 implement Babel class, inheritance, typeof, object-spread and related helpers. v7.14.0 is a license comparison only; actual runtime version unknown.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 16: reflect-metadata
+License: Apache-2.0
+Official repository: https://github.com/rbuckton/reflect-metadata
+License comparison ref: aacaeb1735a5a0e08c470e386eea7e340e15cc0d
+Source path: LICENSE
+Git blob SHA-1: e7259f843814b765f31d17f14d1b8a60cea0c76a
+Raw source SHA-256: c5217b0544ea9c91d010863582d6f6b35ec50e4146c34dee085ddcec5dd92def
+Official raw text URL: https://raw.githubusercontent.com/microsoft/reflect-metadata/aacaeb1735a5a0e08c470e386eea7e340e15cc0d/LICENSE
+Evidence: Inline in taro.js module 2: defineMetadata, hasOwnMetadata, getOwnMetadata and metadata-key registration. Official @tarojs/runtime@3.3.0/dist/runtime.esm.js also identifies reflect-metadata before the matching implementation. This commit is the reflect-metadata@0.1.13 license comparison source, not an established bundled version.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+Apache License
+
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/ 
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 17: reflect-metadata standalone copyright notice
+License: Apache-2.0
+Official repository: https://github.com/rbuckton/reflect-metadata
+License comparison ref: aacaeb1735a5a0e08c470e386eea7e340e15cc0d
+Source path: CopyrightNotice.txt
+Git blob SHA-1: 0f6db1f75f714e6c4c42b3b76a400b2ce9859add
+Raw source SHA-256: 19246466cb51e46c12b22e43b4d2703ac981cb4295d061d6e20609bd5845510b
+Official raw text URL: https://raw.githubusercontent.com/microsoft/reflect-metadata/aacaeb1735a5a0e08c470e386eea7e340e15cc0d/CopyrightNotice.txt
+Evidence: Complete official standalone Microsoft copyright notice associated with the reflection implementation in taro.js module 2. Preserved verbatim, including original CRLF and whitespace; complements the full Apache license.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+/*! *****************************************************************************
+Copyright (c) Microsoft Corporation. All rights reserved. 
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0  
+ 
+THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
+WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE, 
+MERCHANTABLITY OR NON-INFRINGEMENT. 
+ 
+See the Apache Version 2.0 License for specific language governing permissions
+and limitations under the License.
+***************************************************************************** */
+
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 18: Legacy TypeScript / tslib helpers
+License: Apache-2.0
+Official repository: https://github.com/microsoft/tslib
+License comparison ref: 9dd9aa322c893e5e0b3f1609b1126314ccf37bbb
+Source path: LICENSE.txt
+Git blob SHA-1: 8746124b277914d0f0fd9cf4aef2ed3b587143d9
+Raw source SHA-256: a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47
+Official raw text URL: https://raw.githubusercontent.com/microsoft/tslib/9dd9aa322c893e5e0b3f1609b1126314ccf37bbb/LICENSE.txt
+Evidence: Inline decorator, parameter-decorator and metadata helpers in taro.js module 2 correspond to the legacy TypeScript helper family; the official Taro comparison runtime retains the Microsoft Apache notice before __decorate. This is the tslib@1.9.3 Apache license comparison, not an established separately installed tslib version; newer 0BSD licensing is not substituted.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+Apache License
+
+Version 2.0, January 2004
+
+http://www.apache.org/licenses/ 
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 19: Legacy TypeScript / tslib standalone copyright notice
+License: Apache-2.0
+Official repository: https://github.com/microsoft/tslib
+License comparison ref: 9dd9aa322c893e5e0b3f1609b1126314ccf37bbb
+Source path: CopyrightNotice.txt
+Git blob SHA-1: 0f6db1f75f714e6c4c42b3b76a400b2ce9859add
+Raw source SHA-256: 19246466cb51e46c12b22e43b4d2703ac981cb4295d061d6e20609bd5845510b
+Official raw text URL: https://raw.githubusercontent.com/microsoft/tslib/9dd9aa322c893e5e0b3f1609b1126314ccf37bbb/CopyrightNotice.txt
+Evidence: Complete official legacy Microsoft CopyrightNotice accompanying the helper-family comparison source. Kept in addition to the full Apache-2.0 terms and without rewriting its copyright.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+/*! *****************************************************************************
+Copyright (c) Microsoft Corporation. All rights reserved. 
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0  
+ 
+THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
+WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE, 
+MERCHANTABLITY OR NON-INFRINGEMENT. 
+ 
+See the Apache Version 2.0 License for specific language governing permissions
+and limitations under the License.
+***************************************************************************** */
+
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 20: webpack generated runtime and shims
+License: MIT
+Official repository: https://github.com/webpack/webpack
+License comparison ref: 444e59f8a427f94f0064cae6765e5a3c4b78596d
+Source path: LICENSE
+Git blob SHA-1: 8c11fc7289b75463fe07534fcc8224e333feb7ff
+Raw source SHA-256: 9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e
+Official raw text URL: https://raw.githubusercontent.com/webpack/webpack/444e59f8a427f94f0064cae6765e5a3c4b78596d/LICENSE
+Evidence: vendors.js modules 51 and 58 match webpack buildin/global.js and buildin/module.js patterns, including new Function("return this") and webpackPolyfill loaded/id getters; runtime.js is the unnumbered bootstrap. webpack@4.46.0 is the comparison license source only.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+Copyright JS Foundation and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Section 21: Reselect
+License: MIT
+Official repository: https://github.com/reduxjs/reselect
+License comparison ref: v4.0.0
+Source path: LICENSE
+Git blob SHA-1: 964e056d8c878e384149ca1a06987db93606ccef
+Raw source SHA-256: e98047a5dee068b33f82e8c4b7a63037b5108c93393198efd4097753004af5dd
+Official raw text URL: https://raw.githubusercontent.com/reduxjs/reselect/v4.0.0/LICENSE
+Evidence: Inline in pages/index/index.js module 70, not empty module 68: exact error fragment "Selector creators expect all input-selectors to be functions" plus resultFunc, dependencies, recomputations and resetRecomputations on a memoized selector. v4.0.0 is the official license comparison ref; actual build version unknown.
+BEGIN UNMODIFIED OFFICIAL SOURCE BYTES
+The MIT License (MIT)
+
+Copyright (c) 2015-2018 Reselect Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+END UNMODIFIED OFFICIAL SOURCE BYTES
+
+==============================================================================
+Additional previously observed Microsoft reflection-source header
+This header was read from the official license-comparison npm archive:
+https://registry.npmjs.org/@tarojs/runtime/-/runtime-3.3.0.tgz
+Member: package/dist/runtime.esm.js, before the reflect-metadata implementation
+Archive SHA-1 observed: 78bc5216c7e525f876e16186f76763eb9d537850
+This is supplementary observed attribution, not a recovered build attachment.
+The independent official CopyrightNotice files and full Apache terms above
+are the GitHub-verified source texts. The distinct copyright below is kept
+as observed rather than silently changed to Microsoft Corporation.
+
+/*! *****************************************************************************
+Copyright (C) Microsoft. All rights reserved.
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at http://www.apache.org/licenses/LICENSE-2.0
+
+THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
+WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE,
+MERCHANTABLITY OR NON-INFRINGEMENT.
+
+See the Apache Version 2.0 License for specific language governing permissions
+and limitations under the License.
+***************************************************************************** */

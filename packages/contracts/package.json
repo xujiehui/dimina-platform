@@ -1,0 +1,13 @@
+{
+  "name": "@dimina-studio/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Endless",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tool-service": "./src/tool-service.ts",
+    "./device-preview": "./src/device-preview.ts"
+  }
+}

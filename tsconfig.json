@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": {
+      "@dimina-studio/contracts": ["./packages/contracts/src/index.ts"],
+      "@dimina-studio/contracts/tool-service": ["./packages/contracts/src/tool-service.ts"],
+      "@dimina-studio/contracts/device-preview": ["./packages/contracts/src/device-preview.ts"],
+      "@dimina-studio/tool-core": ["./packages/tool-core/src/index.ts"],
+      "@dimina-studio/tool-core/workspace": ["./packages/tool-core/src/workspace-service.ts"],
+      "@dimina-studio/dimina-adapter": ["./packages/dimina-adapter/src/index.ts"],
+      "@dimina-studio/preview-host": ["./packages/preview-host/src/index.ts"]
+    }
+  },
+  "include": ["apps/**/*.ts", "apps/**/*.tsx", "packages/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["apps/preview-companion", "apps/expo-examples", "**/node_modules", "**/dist", "**/out", "**/resources/toolchain", "**/resources/preview-runtime", "**/resources/templates"]
+}

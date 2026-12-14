@@ -1,0 +1,9 @@
+{
+  "name": "@dimina-studio/preview-host",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Endless",
+  "type": "module",
+  "exports": "./src/index.ts"
+}

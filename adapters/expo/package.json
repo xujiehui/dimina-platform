@@ -1,0 +1,43 @@
+{
+  "name": "expo-dimina-plugin",
+  "version": "0.1.0",
+  "description": "Expo Config Plugin for the separately installed Dimina React Native adapter",
+  "private": true,
+  "license": "MIT",
+  "author": "Endless",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xujiehui/dimina-platform.git",
+    "directory": "adapters/expo"
+  },
+  "homepage": "https://github.com/xujiehui/dimina-platform/tree/main/adapters/expo#readme",
+  "bugs": {
+    "url": "https://github.com/xujiehui/dimina-platform/issues"
+  },
+  "main": "app.plugin.js",
+  "files": [
+    "app.plugin.js",
+    "plugin",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "verify:prebuild": "node scripts/verify-expo-prebuild.cjs"
+  },
+  "dependencies": {
+    "semver": "^7.8.6"
+  },
+  "peerDependencies": {
+    "react-native-dimina": ">=0.1.0 <0.2.0",
+    "@expo/config-plugins": ">=7.0.0 <59.0.0"
+  },
+  "devDependencies": {
+    "react-native-dimina": "file:../react-native",
+    "@expo/config-plugins": "58.0.14",
+    "expo-plugins-legacy": "npm:@expo/config-plugins@7.9.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@10.34.9"
+}

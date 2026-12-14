@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/didi/dimina",
+  "commit": "bbab5e96948d80e102dbbd374012f257aa00cf89",
+  "sourceDirectory": "examples/miniprogram/subpackages",
+  "license": "Apache-2.0",
+  "exclusionRules": [
+    "**/project.private.config.json",
+    "**/.git/**",
+    "**/.cache/**",
+    "**/.dimina/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/out/**",
+    "**/coverage/**",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/*.log",
+    "**/*.swp",
+    "**/*.swo",
+    "**/*~"
+  ],
+  "excludedFiles": [
+    "project.private.config.json"
+  ],
+  "additions": [
+    {
+      "path": "LICENSE",
+      "source": "LICENSE",
+      "description": "Unmodified repository root license; existing source licenses are preserved."
+    },
+    {
+      "path": "studio.project.json",
+      "description": "Local Studio project metadata."
+    },
+    {
+      "path": "UPSTREAM.json",
+      "description": "Source provenance and documented sync exclusions and additions."
+    },
+    {
+      "path": "page/common/lib/weui.LICENSE.txt",
+      "source": "scripts/template-licenses/weui-legacy.LICENSE.txt",
+      "description": "Supplemental third-party copyright and license notices; not an original upstream extraction attachment."
+    }
+  ],
+  "sourceModifications": []
+}

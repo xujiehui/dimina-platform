@@ -1,0 +1,8 @@
+packages:
+  - .
+
+onlyBuiltDependencies:
+  - esbuild
+
+patchedDependencies:
+  '@react-native/gradle-plugin@0.74.87': ../preview-companion/patches/@react-native__gradle-plugin@0.74.87.patch

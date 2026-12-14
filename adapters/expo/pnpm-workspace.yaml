@@ -1,0 +1,6 @@
+# Package tooling stays independent from the desktop and React Native workspaces.
+packages:
+  - .
+
+# The Config Plugin tests use the bridge's integration assets, not an RN runtime.
+autoInstallPeers: false

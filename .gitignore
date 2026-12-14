@@ -1,0 +1,36 @@
+node_modules/
+dist/
+out/
+.dimina/
+.cache/
+coverage/
+apps/studio/resources/toolchain/
+apps/studio/resources/preview-runtime/
+apps/studio/resources/templates/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Local SDK configuration, signing credentials and private editor state.
+local.properties
+project.private.config.json
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+.cursor/
+.claude/
+
+# Generated application packages and local tooling outputs.
+*.apk
+*.aab
+*.ipa
+*.tgz
+*.tsbuildinfo
+.expo/
+__pycache__/

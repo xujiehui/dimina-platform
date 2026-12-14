@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "source": "taro-third-party.LICENSE.txt",
+      "sha256": "ef3ec55b28388780f6380129ad9d610071df0318e50b06a8d239fe5f2cef11f6",
+      "destinations": [
+        "taro-todo/THIRD_PARTY_NOTICES.txt",
+        "taro-todo/taro.js.LICENSE.txt",
+        "taro-todo/vendors.js.LICENSE.txt",
+        "taro-todo/pages/index/index.js.LICENSE.txt"
+      ]
+    },
+    {
+      "source": "vant.LICENSE.txt",
+      "sha256": "42f4fd3c3d414744ef3d1545a39cba6fbaae6d7f5d20e20900ac60149b82a744",
+      "destinations": [
+        "vant/miniprogram_npm/@vant/weapp/LICENSE"
+      ]
+    },
+    {
+      "source": "weui.LICENSE.txt",
+      "sha256": "21c6b41603b61a5abe91461d863502d184e5ea5fcca879825c7bb76505186d70",
+      "destinations": [
+        "weui/THIRD_PARTY_LICENSES.txt"
+      ]
+    },
+    {
+      "source": "weui-legacy.LICENSE.txt",
+      "sha256": "3f7d037055dce5ec2f776918ec241a8f2ccf3740298302d7fb5f84894019b8bf",
+      "destinations": [
+        "base/pages/lib/weui.LICENSE.txt",
+        "subpackages/page/common/lib/weui.LICENSE.txt"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "Taro code family",
+      "license": "MIT",
+      "repository": "https://github.com/NervJS/taro",
+      "ref": "v3.3.0",
+      "path": "LICENSE",
+      "blobSha": "ab602974d200aa6849e6ad8220951ef9a78d9f08",
+      "sha256": "83e4dd21429a91fb7cea67a476032a9641425e5355df2e0f589a738b6ec9fd2c",
+      "evidence": "taro.js modules 0, 2, 11, 26, 27, 42, 50, 52, 73, 74 expose shared utilities, runtime, React renderer/application adapters and WeChat API integration. Comparison license ref only; bundled Taro versions are unknown. The original Copyright (c) 2018 line has a blank holder and is retained unchanged."
+    },
+    {
+      "name": "React",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "ref": "v17.0.2",
+      "path": "LICENSE",
+      "blobSha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "evidence": "vendors.js modules 1 -> 53; module 53 embeds t.version=\"17.0.2\". React 17.0.2 is the only exact version established directly in the inspected Taro JavaScript distribution."
+    },
+    {
+      "name": "React JSX runtime",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "ref": "v17.0.2",
+      "path": "LICENSE",
+      "blobSha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "evidence": "vendors.js modules 7 -> 61 implement jsx/jsxs through React internals. Official react@17.0.2 production headers were compared; the JSX module itself has no independent embedded version."
+    },
+    {
+      "name": "ReactIs implementation A",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "ref": "v16.13.1",
+      "path": "LICENSE",
+      "blobSha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "evidence": "vendors.js modules 54 -> 55, also imported through module 38. The 43 literal values match the official react-is@16.13.1 production source; comparison does not establish an exact build dependency version."
+    },
+    {
+      "name": "ReactIs implementation B",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "ref": "v17.0.2",
+      "path": "LICENSE",
+      "blobSha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "evidence": "vendors.js modules 45 -> 56 contain a second ReactIs implementation including react.block, react.server.block, react.debug_trace_mode and react.legacy_hidden symbols. react-is@17.0.2 was a comparison release only."
+    },
+    {
+      "name": "Scheduler",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "ref": "v17.0.2",
+      "path": "LICENSE",
+      "blobSha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "evidence": "vendors.js modules 35 -> 59 implement unstable_scheduleCallback and other scheduler APIs. The official scheduler@0.20.2 production file was compared; the root license ref is not a claim of the shipped scheduler version."
+    },
+    {
+      "name": "React reconciler",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "ref": "v17.0.2",
+      "path": "LICENSE",
+      "blobSha": "b96dcb0480a0b0be0727976e5202a1e7b23edc3f",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "evidence": "vendors.js modules 46 -> 57 implement the host reconciler and createContainer; taro.js module 27 imports module 46. react-reconciler@0.26.2 was the official comparison release, not an established exact version."
+    },
+    {
+      "name": "ReactRedux",
+      "license": "MIT",
+      "repository": "https://github.com/reduxjs/react-redux",
+      "ref": "86e962edf8ed077cf720e8e089876227d943dfe8",
+      "path": "LICENSE.md",
+      "blobSha": "55bc8dfbe90cb54a2d6611e97007e5ee026486da",
+      "sha256": "f2da73c752c6b87624755edacf927cbd915fa76555d383e74494bad4a5155ab3",
+      "evidence": "vendors.js module 18 contains context, linked subscription listeners, Provider and connect implementations; module 20 contains the isomorphic effect helper. Source commit is the react-redux@7.2.4 license comparison gitHead, not an exact bundled version."
+    },
+    {
+      "name": "classnames",
+      "license": "MIT",
+      "repository": "https://github.com/JedWatson/classnames",
+      "ref": "30bd487050de10a016ed2abfd6e602619d166ddc",
+      "path": "LICENSE",
+      "blobSha": "d8e561e950ea80e147ae596cd0327a37848f8e95",
+      "sha256": "ab07a82131ec6ba27884b9533c95c4d8354edbbb38c9c24736e65874eddf10b4",
+      "evidence": "pages/index/index.js module 23 implements hasOwnProperty-based conditional class names, recursive array handling and join(\" \"). Comparison source is classnames@2.2.6; exact build version unknown."
+    },
+    {
+      "name": "hoist-non-react-statics",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/mridgway/hoist-non-react-statics",
+      "ref": "1b5fb0b06856f196544ff2dda54c9a15e451522e",
+      "path": "LICENSE.md",
+      "blobSha": "2464f59ec1f7b6765cd487f8fa6a4148951a8eab",
+      "sha256": "eb32ff0ec52b6ea86e3d3e06c6ad1b68ee03798b6729af13919f6d5c14b368f3",
+      "evidence": "vendors.js module 38 contains React static exclusion tables and recursive static property copying. Comparison source is hoist-non-react-statics@3.3.2. Its Yahoo BSD license is retained in full, not relabeled MIT."
+    },
+    {
+      "name": "object-assign",
+      "license": "MIT",
+      "repository": "https://github.com/sindresorhus/object-assign",
+      "ref": "a89774b252c91612203876984bbd6addbe3b5a0e",
+      "path": "license",
+      "blobSha": "654d0bfe943437d43242325b1fbcff5f400d84ee",
+      "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+      "evidence": "vendors.js module 33 contains Object.assign fallback validation, property-order tests and enumerable Symbol copying. Comparison source is object-assign@4.1.1; exact build version unknown."
+    },
+    {
+      "name": "InversifyJS",
+      "license": "MIT",
+      "repository": "https://github.com/inversify/InversifyJS",
+      "ref": "9098a14ebc61a47e3c3abf8937561de3911a53de",
+      "path": "LICENSE",
+      "blobSha": "a4d712b21b1ff0beca11bf6939706e096dffb133",
+      "sha256": "bcb17487689c15a9124a3c11995c95a74150f5c1a3350aa86ec4753510bb4795",
+      "evidence": "vendors.js module 4 contains NAMED_TAG, INJECT_TAG, MULTI_INJECT_TAG, binding/request logic and Container; taro.js module 2 imports it. Comparison source is inversify@5.1.1; exact build version unknown."
+    },
+    {
+      "name": "Redux",
+      "license": "MIT",
+      "repository": "https://github.com/reduxjs/redux",
+      "ref": "v4.2.1",
+      "path": "LICENSE.md",
+      "blobSha": "55bc8dfbe90cb54a2d6611e97007e5ee026486da",
+      "sha256": "f2da73c752c6b87624755edacf927cbd915fa76555d383e74494bad4a5155ab3",
+      "evidence": "vendors.js module 17 exports createStore, legacy_createStore, combineReducers, applyMiddleware and compose and includes @@redux/INIT and the minified Redux error URL. v4.2.1 is a license comparison ref, not an established build version."
+    },
+    {
+      "name": "redux-devtools-extension npm wrapper",
+      "license": "MIT",
+      "repository": "https://github.com/zalmoxisus/redux-devtools-extension",
+      "ref": "955cfc4f9c2ed7b4212ad8ff50883ad322051678",
+      "path": "LICENSE",
+      "blobSha": "b34f293474f4a7db016786bf4bf4293dcd39aa35",
+      "sha256": "52a08ef33e71f14b082bc9bc9451371d14bf7dec2d7de94d4d66ccd59728d75f",
+      "evidence": "app.js module 47 contains composeWithDevTools, devToolsEnhancer and __REDUX_DEVTOOLS_EXTENSION_COMPOSE__, matching the small npm wrapper compared with 2.13.9. This is not the browser extension. The npm archive omits LICENSE and its advertised gitHead was unavailable; this is a separately pinned official repository license snapshot."
+    },
+    {
+      "name": "Babel runtime helpers",
+      "license": "MIT",
+      "repository": "https://github.com/babel/babel",
+      "ref": "v7.14.0",
+      "path": "LICENSE",
+      "blobSha": "f31575ec773bb199aeb7c0d0f1612cfe1c7038f1",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "evidence": "vendors.js modules 3,5,6,8,9,10,12,15,16,19,21,22,24,25,28,29,30,31,32,39,40,41 and taro.js modules 34,36,37,43,44 implement Babel class, inheritance, typeof, object-spread and related helpers. v7.14.0 is a license comparison only; actual runtime version unknown."
+    },
+    {
+      "name": "reflect-metadata",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/rbuckton/reflect-metadata",
+      "ref": "aacaeb1735a5a0e08c470e386eea7e340e15cc0d",
+      "path": "LICENSE",
+      "blobSha": "e7259f843814b765f31d17f14d1b8a60cea0c76a",
+      "sha256": "c5217b0544ea9c91d010863582d6f6b35ec50e4146c34dee085ddcec5dd92def",
+      "evidence": "Inline in taro.js module 2: defineMetadata, hasOwnMetadata, getOwnMetadata and metadata-key registration. Official @tarojs/runtime@3.3.0/dist/runtime.esm.js also identifies reflect-metadata before the matching implementation. This commit is the reflect-metadata@0.1.13 license comparison source, not an established bundled version."
+    },
+    {
+      "name": "reflect-metadata standalone copyright notice",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/rbuckton/reflect-metadata",
+      "ref": "aacaeb1735a5a0e08c470e386eea7e340e15cc0d",
+      "path": "CopyrightNotice.txt",
+      "blobSha": "0f6db1f75f714e6c4c42b3b76a400b2ce9859add",
+      "sha256": "19246466cb51e46c12b22e43b4d2703ac981cb4295d061d6e20609bd5845510b",
+      "evidence": "Complete official standalone Microsoft copyright notice associated with the reflection implementation in taro.js module 2. Preserved verbatim, including original CRLF and whitespace; complements the full Apache license."
+    },
+    {
+      "name": "Legacy TypeScript / tslib helpers",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/microsoft/tslib",
+      "ref": "9dd9aa322c893e5e0b3f1609b1126314ccf37bbb",
+      "path": "LICENSE.txt",
+      "blobSha": "8746124b277914d0f0fd9cf4aef2ed3b587143d9",
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "evidence": "Inline decorator, parameter-decorator and metadata helpers in taro.js module 2 correspond to the legacy TypeScript helper family; the official Taro comparison runtime retains the Microsoft Apache notice before __decorate. This is the tslib@1.9.3 Apache license comparison, not an established separately installed tslib version; newer 0BSD licensing is not substituted."
+    },
+    {
+      "name": "Legacy TypeScript / tslib standalone copyright notice",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/microsoft/tslib",
+      "ref": "9dd9aa322c893e5e0b3f1609b1126314ccf37bbb",
+      "path": "CopyrightNotice.txt",
+      "blobSha": "0f6db1f75f714e6c4c42b3b76a400b2ce9859add",
+      "sha256": "19246466cb51e46c12b22e43b4d2703ac981cb4295d061d6e20609bd5845510b",
+      "evidence": "Complete official legacy Microsoft CopyrightNotice accompanying the helper-family comparison source. Kept in addition to the full Apache-2.0 terms and without rewriting its copyright."
+    },
+    {
+      "name": "webpack generated runtime and shims",
+      "license": "MIT",
+      "repository": "https://github.com/webpack/webpack",
+      "ref": "444e59f8a427f94f0064cae6765e5a3c4b78596d",
+      "path": "LICENSE",
+      "blobSha": "8c11fc7289b75463fe07534fcc8224e333feb7ff",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "evidence": "vendors.js modules 51 and 58 match webpack buildin/global.js and buildin/module.js patterns, including new Function(\"return this\") and webpackPolyfill loaded/id getters; runtime.js is the unnumbered bootstrap. webpack@4.46.0 is the comparison license source only."
+    },
+    {
+      "name": "Reselect",
+      "license": "MIT",
+      "repository": "https://github.com/reduxjs/reselect",
+      "ref": "v4.0.0",
+      "path": "LICENSE",
+      "blobSha": "964e056d8c878e384149ca1a06987db93606ccef",
+      "sha256": "e98047a5dee068b33f82e8c4b7a63037b5108c93393198efd4097753004af5dd",
+      "evidence": "Inline in pages/index/index.js module 70, not empty module 68: exact error fragment \"Selector creators expect all input-selectors to be functions\" plus resultFunc, dependencies, recomputations and resetRecomputations on a memoized selector. v4.0.0 is the official license comparison ref; actual build version unknown."
+    },
+    {
+      "name": "Vant Weapp",
+      "license": "MIT",
+      "repository": "https://github.com/youzan/vant-weapp",
+      "ref": "963b975aeecb662c512735be8bf11d1ce4949a3f",
+      "path": "LICENSE",
+      "blobSha": "8777860c3e324bc161e0601f635aa3e73586c51b",
+      "sha256": "42f4fd3c3d414744ef3d1545a39cba6fbaae6d7f5d20e20900ac60149b82a744",
+      "evidence": "Owner-selected v1.11.7 official license source for vant/miniprogram_npm/@vant/weapp. Annotated tag object 790d9935fd5a75d896ce148032047ba0ae89dc9c resolves to this commit. The source license is copied without changes."
+    },
+    {
+      "name": "WeUI-WXSS",
+      "license": "MIT",
+      "repository": "https://github.com/weui/weui-wxss",
+      "ref": "a448d76bfc84b74c0d0f79617d55ad6bb1dff978",
+      "path": "LICENSE.txt",
+      "blobSha": "c386d9c262655ec57b0b95c17fb818041ca21942",
+      "sha256": "21c6b41603b61a5abe91461d863502d184e5ea5fcca879825c7bb76505186d70",
+      "evidence": "Owner-selected official WeUI-WXSS license source for the weui template. Full original file retained, including THL A29 Limited attribution and upstream third-party development dependency notices; it is not a claim that each listed development tool is shipped."
+    },
+    {
+      "name": "Legacy WeUI observed stylesheet header",
+      "license": "MIT",
+      "repository": "https://github.com/didi/dimina",
+      "ref": "bbab5e96948d80e102dbbd374012f257aa00cf89",
+      "path": "examples/miniprogram/base/pages/lib/weui.wxss",
+      "blobSha": "4cb7da852b95e6048f1feabba1206e435f5c62e1",
+      "sha256": "e49d2ea035d238024e92039ee772d1315f39f84d68a9aba333f7e2f849f4a8e7",
+      "evidence": "The original five-line stylesheet header says weui.js v1.1.0, Copyright 2016, wechat ui team, and MIT license. Both pinned upstream paths have the same Git blob; the local staged stylesheet blob and SHA-256 were verified. Only the header is preserved here; complete MIT terms are supplemented from the separately recorded WeUI official LICENSE.txt, not claimed as a recovered original attachment."
+    },
+    {
+      "name": "Legacy WeUI observed stylesheet header",
+      "license": "MIT",
+      "repository": "https://github.com/didi/dimina",
+      "ref": "bbab5e96948d80e102dbbd374012f257aa00cf89",
+      "path": "examples/miniprogram/subpackages/page/common/lib/weui.wxss",
+      "blobSha": "4cb7da852b95e6048f1feabba1206e435f5c62e1",
+      "sha256": "e49d2ea035d238024e92039ee772d1315f39f84d68a9aba333f7e2f849f4a8e7",
+      "evidence": "The original five-line stylesheet header says weui.js v1.1.0, Copyright 2016, wechat ui team, and MIT license. Both pinned upstream paths have the same Git blob; the local staged stylesheet blob and SHA-256 were verified. Only the header is preserved here; complete MIT terms are supplemented from the separately recorded WeUI official LICENSE.txt, not claimed as a recovered original attachment."
+    }
+  ],
+  "limitations": [
+    "These are reconstructed, evidence-based supplements, not recovered original extracted attachments, a complete SBOM, legal advice or proof of full compliance.",
+    "The original taro.js.LICENSE.txt, vendors.js.LICENSE.txt and pages/index/index.js.LICENSE.txt were absent from the inspected pinned upstream, predecessor directory and first-import tree. Exact original contents and per-chunk membership cannot be established.",
+    "All three Taro banner destinations deliberately receive the same disclosed superset as THIRD_PARTY_NOTICES.txt. References identify official license comparison snapshots, not exact bundled dependency versions; only React 17.0.2 is directly embedded and confirmed in the inspected Taro code.",
+    "The redux-devtools-extension 2.13.9 npm archive omits LICENSE and its advertised gitHead could not be resolved in the declared repository. The included official license is a separately pinned repository snapshot, not a recovered historical npm attachment.",
+    "The blank copyright holder in Taro v3.3.0 LICENSE is retained exactly. Microsoft reflection and legacy TypeScript helper Apache notices are retained without substituting newer tslib 0BSD terms.",
+    "All module IDs 0..74 were checked. IDs 48,49,72 are not defined. Modules 60 and 62..69 are empty placeholders; Reselect is inline in page module 70. This attribution pass may not detect every inlined or historical component.",
+    "Lodash was seen only in comparison-package dependency metadata and was not proven in distributed code. No Lodash, core-js or regenerator component is asserted from metadata alone.",
+    "Vant uses the expressly selected v1.11.7 license source, pinned to its resolved commit. The complete official WeUI license preserves its own listed development-dependency attributions without claiming that all these tools ship.",
+    "Legacy WeUI supplement preserves the original 2016 wechat ui team header and supplies complete MIT terms from the official comparison license; no original legacy license attachment has been recovered.",
+    "Artifact source paths are relative to scripts/template-licenses; destination paths are relative to templates/miniprogram. Source hashes cover exact decoded upstream bytes; artifact hashes cover exact supplement bytes.",
+    "An owner must assess whether the disclosed supplements are sufficient for distribution or whether original build materials and additional notices are required."
+  ]
+}

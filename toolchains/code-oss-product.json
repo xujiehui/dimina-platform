@@ -1,0 +1,24 @@
+{
+  "nameShort": "Dimina Studio",
+  "nameLong": "Dimina Studio",
+  "applicationName": "dimina-studio",
+  "dataFolderName": ".dimina-studio",
+  "sharedDataFolderName": ".dimina-studio-shared",
+  "serverApplicationName": "dimina-server",
+  "serverDataFolderName": ".dimina-server",
+  "tunnelApplicationName": "dimina-tunnel",
+  "darwinBundleIdentifier": "dev.dimina.studio",
+  "linuxDesktopName": "dev.dimina.Studio",
+  "linuxIconName": "code-oss",
+  "urlProtocol": "dimina-studio",
+  "quality": "stable",
+  "enableTelemetry": false,
+  "enableExperiments": false,
+  "builtInExtensions": [],
+  "configurationDefaults": {
+    "telemetry.telemetryLevel": "off",
+    "update.mode": "none",
+    "extensions.autoUpdate": false,
+    "chat.disableAIFeatures": true
+  }
+}

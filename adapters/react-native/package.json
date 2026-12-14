@@ -1,0 +1,70 @@
+{
+  "name": "react-native-dimina",
+  "version": "0.1.0",
+  "description": "Legacy Bridge and TurboModule adapter for the official Dimina Android and iOS containers",
+  "private": true,
+  "license": "MIT",
+  "author": "Endless",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xujiehui/dimina-platform.git",
+    "directory": "adapters/react-native"
+  },
+  "homepage": "https://github.com/xujiehui/dimina-platform/tree/main/adapters/react-native#readme",
+  "bugs": {
+    "url": "https://github.com/xujiehui/dimina-platform/issues"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "react-native": "lib/index.js",
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "DiminaReactNative.podspec",
+    "react-native.config.js",
+    "scripts/prepare-ios-resources.mjs",
+    "upstream.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "test": "tsc -p tsconfig.build.json && node --test tests/*.test.cjs",
+    "codegen": "node scripts/verify-codegen.cjs"
+  },
+  "peerDependencies": {
+    "react": "^16.8.6 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "react-native": ">=0.60.0 <0.89.0"
+  },
+  "codegenConfig": {
+    "name": "DiminaSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.diminasuperapp.reactnative"
+    },
+    "ios": {
+      "modulesProvider": {
+        "Dimina": "RNDimina"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=12.22.0"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "devDependencies": {
+    "@react-native/codegen": "^0.88.1",
+    "@types/react": "^19.3.3",
+    "acorn": "8.19.0",
+    "codegen-rn71": "npm:react-native-codegen@0.71.6",
+    "codegen-rn76": "npm:@react-native/codegen@0.76.9",
+    "react": "^19.3.1",
+    "react-native": "^0.88.1",
+    "typescript": "^7.0.2",
+    "typescript-legacy": "npm:typescript@3.8.3"
+  }
+}
