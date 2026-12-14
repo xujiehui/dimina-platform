@@ -1,0 +1,3 @@
+# Preserve imported snapshots and license inputs exactly as recorded by SHA-256.
+/templates/miniprogram/** -text
+/scripts/template-licenses/** -text

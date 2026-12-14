@@ -21,7 +21,7 @@ export function checkSnapshotTypes(sourceDirectory: string, sourceFiles: Regular
     allowImportingTsExtensions: true,
     jsx: typescript.JsxEmit.Preserve,
   };
-  const libraryDirectory = dirname(typescript.getDefaultLibFilePath(compilerOptions));
+  const libraryDirectory = resolve(dirname(typescript.getDefaultLibFilePath(compilerOptions)));
   function canReadFile(filePath: string): boolean {
     const absolutePath = resolve(filePath);
     return isPathInside(sourceDirectory, absolutePath) ||

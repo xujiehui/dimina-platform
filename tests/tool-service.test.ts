@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { chmod, lstat, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -251,6 +252,14 @@ test("fake IPC routes out-of-order responses and events without inheriting the e
   for (const variableName of ["PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "TMPDIR", "TMP", "TEMP", "SYSTEMROOT", "SystemRoot", "WINDIR"]) {
     if (process.env[variableName] !== undefined) expectedEnvironment[variableName] = process.env[variableName];
   }
+  // Capture OS startup additions without inheriting the rest of the parent environment.
+  const expectedChildEnvironment = JSON.parse(execFileSync(fixture.options.nodeExecutable, ["-e", "process.stdout.write(JSON.stringify(process.env))"], {
+    cwd: dirname(fixture.options.serviceEntry),
+    env: expectedEnvironment,
+    encoding: "utf8",
+    timeout: 8_000,
+    windowsHide: true,
+  })) as NodeJS.ProcessEnv;
   const environmentOverrides = {
     NODE_OPTIONS: "--require=/must-not-run-dimina-ipc-test.cjs",
     DIMINA_IPC_TEST_CREDENTIAL: "fake-credential-must-not-reach-child",
@@ -284,13 +293,19 @@ test("fake IPC routes out-of-order responses and events without inheriting the e
   const childReport = JSON.parse(reportLine) as { environment: NodeJS.ProcessEnv; execArgv: string[]; executable: string };
   // CoreFoundation can add this key after exec even when the supplied environment omits it.
   const runtimeEnvironmentNames = process.platform === "darwin" ? ["__CF_USER_TEXT_ENCODING"] : [];
-  const childEnvironmentNames = Object.keys(childReport.environment).filter((variableName) => !runtimeEnvironmentNames.includes(variableName));
+  const normalizeEnvironment = (environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv => Object.fromEntries(
+    Object.entries(environment)
+      .filter(([variableName]) => !runtimeEnvironmentNames.includes(variableName))
+      .map(([variableName, variableValue]) => [process.platform === "win32" ? variableName.toUpperCase() : variableName, variableValue]),
+  );
+  const childEnvironment = normalizeEnvironment(childReport.environment);
+  const normalizedExpectedChildEnvironment = normalizeEnvironment(expectedChildEnvironment);
   // Compare keys first so a regression never prints inherited credential values in an assertion diff.
-  assert.deepEqual(childEnvironmentNames.sort(), Object.keys(expectedEnvironment).sort());
-  for (const [variableName, expectedValue] of Object.entries(expectedEnvironment)) assert.equal(childReport.environment[variableName], expectedValue, variableName);
-  assert.equal(childReport.environment.NODE_OPTIONS, undefined);
-  assert.equal(childReport.environment.DIMINA_IPC_TEST_CREDENTIAL, undefined);
-  assert.equal(childReport.environment.HTTPS_PROXY, undefined);
+  assert.deepEqual(Object.keys(childEnvironment).sort(), Object.keys(normalizedExpectedChildEnvironment).sort());
+  for (const [variableName, expectedValue] of Object.entries(normalizedExpectedChildEnvironment)) assert.equal(childEnvironment[variableName], expectedValue, variableName);
+  assert.equal(childEnvironment.NODE_OPTIONS, undefined);
+  assert.equal(childEnvironment.DIMINA_IPC_TEST_CREDENTIAL, undefined);
+  assert.equal(childEnvironment.HTTPS_PROXY, undefined);
   assert.deepEqual(childReport.execArgv, []);
   assert.equal(childReport.executable, process.execPath);
   await withTimeout(fixture.client.dispose(), "graceful IPC shutdown", 8_000);

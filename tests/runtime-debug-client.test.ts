@@ -37,7 +37,9 @@ function createPeer(socket: Socket) {
 
 async function createFixture(context: TestContext) {
   const directory = await mkdtemp(join(tmpdir(), "dimina-debug-client-"));
-  const pipe = join(directory, "bridge.sock");
+  const pipe = process.platform === "win32"
+    ? `\\\\.\\pipe\\dimina-debug-test-${process.pid}-${randomUUID()}`
+    : join(directory, "bridge.sock");
   const token = randomBytes(32).toString("hex");
   const previousPipe = process.env.DIMINA_DEBUG_PIPE;
   const previousToken = process.env.DIMINA_DEBUG_TOKEN;
@@ -116,7 +118,7 @@ function createSession(): ToolPreviewSession {
 }
 
 // Each fixture temporarily owns the process-wide bridge environment variables.
-describe("RuntimeDebugClient local Unix socket transport", { concurrency: false }, () => {
+describe("RuntimeDebugClient local IPC transport", { concurrency: false }, () => {
   test("authenticates, projects preview fields, routes out-of-order replies, forwards events and closes", { timeout: 5_000 }, async (context) => {
     const fixture = await createFixture(context);
     const peer = await fixture.connect();

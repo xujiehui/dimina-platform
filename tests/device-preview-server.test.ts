@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, readFile, readdir, realpath, rename, symlink, writeFile } from "node:fs/promises";
-import { request as requestHttp, type IncomingHttpHeaders, type IncomingMessage } from "node:http";
+import { request as requestHttp, ServerResponse, type IncomingHttpHeaders, type IncomingMessage } from "node:http";
 import { createConnection, type Socket } from "node:net";
 import { networkInterfaces, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -337,10 +337,22 @@ test("stop aborts an in-flight ZIP export and an overlapping replacement waits f
 test("real LAN downloads allow one active transfer and stop destroys active and idle sockets", { timeout: 25_000 }, async (testContext) => {
   const address = selectAddress(testContext);
   if (!address) return;
-  const fixture = await prepareFixture(testContext, 12 * 1024 * 1024);
+  const fixture = await prepareFixture(testContext);
   const ticket = validateDevicePreviewTicket(await requireValue(fixture.service, fixture.startCommand(address)));
+  const packagePath = `/v1/${ticket.ticket}/package.zip`;
+  const endResponse = ServerResponse.prototype.end;
+  let activeResponse: ServerResponse | undefined;
+  // Hold the real server response open instead of relying on platform-specific TCP buffer sizes.
+  testContext.mock.method(ServerResponse.prototype, "end", function (this: ServerResponse, ...argumentsList: Parameters<ServerResponse["end"]>) {
+    if (!activeResponse && this.req.url === packagePath && this.statusCode === 200) {
+      activeResponse = this;
+      this.flushHeaders();
+      return this;
+    }
+    return Reflect.apply(endResponse, this, argumentsList) as ServerResponse;
+  });
   const response = await new Promise<IncomingMessage>((resolveResponse, rejectResponse) => {
-    const request = requestHttp({ hostname: ticket.host, localAddress: ticket.host, port: ticket.port, path: `/v1/${ticket.ticket}/package.zip`, agent: false }, (incomingResponse) => {
+    const request = requestHttp({ hostname: ticket.host, localAddress: ticket.host, port: ticket.port, path: packagePath, agent: false }, (incomingResponse) => {
       incomingResponse.on("error", () => undefined);
       incomingResponse.pause();
       resolveResponse(incomingResponse);
@@ -350,6 +362,7 @@ test("real LAN downloads allow one active transfer and stop destroys active and 
     request.end();
   });
   assert.equal(response.statusCode, 200);
+  assert.ok(activeResponse && !activeResponse.writableEnded);
   assert.equal((await requestPackage(ticket)).status, 429);
   const idleSocket = await new Promise<Socket>((resolveSocket, rejectSocket) => {
     const socket = createConnection({ host: ticket.host, localAddress: ticket.host, port: ticket.port });
@@ -360,6 +373,7 @@ test("real LAN downloads allow one active transfer and stop destroys active and 
   const idleClosed = new Promise<void>((resolveClosed) => idleSocket.once("close", () => resolveClosed()));
   await requireValue(fixture.service, { operation: "devicePreview.stop" });
   await idleClosed;
+  assert.equal(activeResponse.destroyed, true);
   // Drain already-buffered client bytes to observe the server-side abort rather than fabricating a runtime mock.
   response.resume();
   await waitFor(() => response.destroyed ? true : undefined);

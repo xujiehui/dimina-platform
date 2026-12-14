@@ -360,14 +360,24 @@ test("DMCC abort waits for the process close before settling", async (testContex
   const fixture = await prepareBuildProject(testContext);
   const closedMarker = join(fixture.temporaryDirectory, "closed-marker");
   const compilerEntry = join(fixture.temporaryDirectory, "slow exit compiler.mjs");
-  await writeFile(compilerEntry, `import { writeFileSync } from 'node:fs';\nprocess.on('SIGTERM', () => setTimeout(() => { writeFileSync(${JSON.stringify(closedMarker)}, 'closed'); process.exit(0); }, 100));\nconsole.log('ready');\nsetInterval(() => {}, 1000);\n`);
+  await writeFile(compilerEntry, `import { writeFileSync } from 'node:fs';\nprocess.on('SIGTERM', () => setTimeout(() => { writeFileSync(${JSON.stringify(closedMarker)}, 'closed'); process.exit(0); }, 100));\nconsole.log('compiler-ready:' + process.pid);\nsetInterval(() => {}, 1000);\n`);
   const adapter = new DiminaCompilerAdapter({ nodeExecutable: process.execPath, compilerEntry });
   const controller = new AbortController();
-  const compilerReady = createDeferred<void>();
-  const pendingCompilation = adapter.compile({ sourceDirectory: fixture.projectDirectory, outputDirectory: fixture.dataDirectory, signal: controller.signal, onLog: (message) => { if (message.includes("ready")) compilerReady.resolve(); } });
+  const compilerReady = createDeferred<number>();
+  let compilerOutput = "";
+  const pendingCompilation = adapter.compile({
+    sourceDirectory: fixture.projectDirectory, outputDirectory: fixture.dataDirectory, signal: controller.signal,
+    onLog: (message) => {
+      compilerOutput += message;
+      const readyMatch = /compiler-ready:(\d+)\r?\n/.exec(compilerOutput);
+      if (readyMatch) compilerReady.resolve(Number(readyMatch[1]));
+    },
+  });
   const rejectedCompilation = assert.rejects(pendingCompilation, { name: "AbortError" });
-  await compilerReady.promise;
+  const compilerProcessId = await compilerReady.promise;
   controller.abort();
   await rejectedCompilation;
-  assert.equal(await readFile(closedMarker, "utf8"), "closed");
+  assert.throws(() => process.kill(compilerProcessId, 0), { code: "ESRCH" }, "Cancellation must not settle while the compiler process is still alive.");
+  // Windows terminates the process without running its POSIX-style SIGTERM handler.
+  if (process.platform !== "win32") assert.equal(await readFile(closedMarker, "utf8"), "closed");
 });
