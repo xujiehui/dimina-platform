@@ -57,7 +57,7 @@ async function createFixture(testContext) {
     "android/dimina/src/main/kotlin/com/didi/dimina/common/MenuButtonGeometry.kt":
       "object MenuButtonLayout {\n    const val TRAILING_SPACING_DP = 10\n    const val NAVIGATION_BAR_CONTENT_HEIGHT_DP = 64\n}\n",
     "android/dimina/src/main/kotlin/com/didi/dimina/ui/container/DiminaActivity.kt":
-      await readFile(new URL("../adapters/wechat-navigation/tests/fixtures/android-navigation.kt", import.meta.url), "utf8"),
+      (await readFile(new URL("../adapters/wechat-navigation/tests/fixtures/android-navigation.kt", import.meta.url), "utf8")).replaceAll("\r\n", "\n"),
     "android/dimina/src/test/java/com/didi/dimina/common/MenuButtonGeometryTest.kt":
       "assertEquals(399, rect.right)\nassertEquals(312, rect.left)\nassertEquals(64, rect.top)\n",
     "android/dimina/src/main/kotlin/com/didi/dimina/api/network/NetworkApi.kt": `        internal fun requestResult(
@@ -159,6 +159,30 @@ test("exports a pinned two-module SDK, preserves JNI and resources, and verifies
   assert.equal((await prepareAndroidSdk(fixture.options)).reused, true);
   assert.equal(runGit(fixture.sourcePath, ["status", "--porcelain=v1"]), "");
   assert.equal(await readFile(join(fixture.sourcePath, "android/dimina/build.gradle.kts"), "utf8"), fixture.files["android/dimina/build.gradle.kts"]);
+});
+
+test("exports pinned SDK bytes even when the host Git configuration requests CRLF", async (testContext) => {
+  const fixture = await createFixture(testContext);
+  const configurationCount = Number(process.env.GIT_CONFIG_COUNT ?? 0);
+  const environment = {
+    ...process.env,
+    GIT_CONFIG_COUNT: String(configurationCount + 2),
+    [`GIT_CONFIG_KEY_${configurationCount}`]: "core.autocrlf",
+    [`GIT_CONFIG_VALUE_${configurationCount}`]: "true",
+    [`GIT_CONFIG_KEY_${configurationCount + 1}`]: "core.eol",
+    [`GIT_CONFIG_VALUE_${configurationCount + 1}`]: "crlf",
+  };
+  const preparationModule = new URL("../apps/preview-companion/scripts/prepare-android-sdk.mjs", import.meta.url).href;
+  const result = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `
+    const { prepareAndroidSdk } = await import(${JSON.stringify(preparationModule)});
+    console.log(JSON.stringify(await prepareAndroidSdk(JSON.parse(process.argv[1]))));
+  `, JSON.stringify(fixture.options)], {
+    env: environment, encoding: "utf8", timeout: 30_000, stdio: ["ignore", "pipe", "pipe"],
+  }));
+  for (const relativeFilename of ["LICENSE", "NOTICE", "android/engine_qjs/src/main/cpp/qjs.cpp"]) {
+    assert.equal(await readFile(join(result.sourceRoot, relativeFilename), "utf8"), fixture.files[relativeFilename]);
+  }
+  assert.equal((await prepareAndroidSdk(fixture.options)).reused, true);
 });
 
 test("never copies dirty tracked changes, staged changes, or untracked native sources", async (testContext) => {

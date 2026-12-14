@@ -321,7 +321,7 @@ export async function prepareAndroidSdk({ workspaceRoot = defaultWorkspaceRoot, 
   const preparation = {
     scriptSha256: calculateSha256(await readFile(scriptFilename)),
     versionLockSha256: calculateSha256(lockContents),
-    archiveMethod: "git archive --format=tar <pinned-commit> -- <native-resource-paths>",
+    archiveMethod: "git -c core.autocrlf=false -c core.eol=lf archive --format=tar <pinned-commit> -- <native-resource-paths>",
     worktreePolicy: "Ignore all tracked and untracked worktree changes; export only pinned Git objects.",
     patchStrategy: [
       "Patch six build/configuration files plus an explicit non-null check in the OkHttp 4 response adapter; retain all runtime features and JNI sources.",
@@ -354,7 +354,8 @@ export async function prepareAndroidSdk({ workspaceRoot = defaultWorkspaceRoot, 
     await mkdir(targetDirectory);
     await writeFile(join(targetDirectory, ownerFilename), `${JSON.stringify(owner, null, 2)}\n`, { flag: "wx" });
     try {
-      const archive = runGit(sourceRoot, ["archive", "--format=tar", commit, "--", ...archivePlan.paths], null);
+      // The exported SDK must match Git blobs, not this machine's checkout line endings.
+      const archive = runGit(sourceRoot, ["-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", commit, "--", ...archivePlan.paths], null);
       execFileSync("tar", ["-xf", "-", "-C", targetDirectory], { input: archive, stdio: ["pipe", "pipe", "pipe"] });
       for (const [relativeFilename, contents] of patches) {
         await writeFile(join(targetDirectory, relativeFilename), contents);
